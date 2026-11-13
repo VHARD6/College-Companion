@@ -14,30 +14,45 @@ export default function TopBar({ title, showBack = false, showLogout = false, on
   const { signOut, profile } = useAuth()
 
   return (
-    <header className="sticky top-0 z-10 bg-white border-b border-gray-200 px-4 py-3 flex items-center gap-3">
-      {showBack && (
-        <button
-          type="button"
-          onClick={onBack ?? (() => navigate(-1))}
-          className="p-1 rounded-lg hover:bg-gray-100"
-          aria-label="Go back"
-        >
-          <ArrowLeft size={20} />
-        </button>
-      )}
-      <h1 className="flex-1 text-lg font-semibold text-gray-900 truncate">{title}</h1>
-      {showLogout && profile && (
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-gray-500 hidden sm:block">{profile.name}</span>
+    <header
+      className="sticky top-0 z-30 bg-white border-b border-gray-200 transition-colors"
+      style={{
+        paddingTop: 'calc(0.75rem + env(safe-area-inset-top, 0px))',
+        paddingBottom: '0.75rem',
+        paddingLeft: 'calc(1rem + env(safe-area-inset-left, 0px))',
+        paddingRight: 'calc(1rem + env(safe-area-inset-right, 0px))',
+      }}
+    >
+      <div className="max-w-4xl mx-auto flex items-center gap-3 w-full">
+        {showBack && (
           <button
-            onClick={signOut}
-            className="p-2 rounded-lg hover:bg-gray-100 text-gray-600"
-            title="Sign out"
+            type="button"
+            onClick={onBack ?? (() => navigate(-1))}
+            className="min-w-[44px] min-h-[44px] -ml-2 flex items-center justify-center rounded-xl hover:bg-gray-100 active:bg-gray-200 text-gray-700 transition-colors"
+            aria-label="Go back"
           >
-            <LogOut size={18} />
+            <ArrowLeft size={20} />
           </button>
-        </div>
-      )}
+        )}
+        <h1 className="flex-1 text-base sm:text-lg font-semibold text-gray-900 truncate">
+          {title}
+        </h1>
+        {showLogout && profile && (
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-gray-500 hidden sm:block truncate max-w-[140px]">
+              {profile.name}
+            </span>
+            <button
+              onClick={signOut}
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl hover:bg-gray-100 active:bg-gray-200 text-gray-600 transition-colors"
+              title="Sign out"
+              aria-label="Sign out"
+            >
+              <LogOut size={18} />
+            </button>
+          </div>
+        )}
+      </div>
     </header>
   )
 }

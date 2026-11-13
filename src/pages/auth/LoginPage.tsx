@@ -4,6 +4,8 @@ import { useAuth } from '../../hooks/useAuth'
 import { normalizeEmail, validateEmail, validatePassword } from '../../lib/authUtils'
 import Button from '../../components/ui/Button'
 import Input from '../../components/ui/Input'
+import { Capacitor } from '@capacitor/core'
+import { StatusBar, Style } from '@capacitor/status-bar'
 import {
   GraduationCap,
   Briefcase,
@@ -76,6 +78,18 @@ export default function LoginPage() {
   }, [loading, profile, submitting, navigate])
 
   const isStudent = portal === 'student'
+
+  // Dynamic status bar style to match the active portal theme
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return
+    if (isStudent) {
+      StatusBar.setStyle({ style: Style.Light }).catch(() => {})
+      StatusBar.setBackgroundColor({ color: '#f8fafc' }).catch(() => {})
+    } else {
+      StatusBar.setStyle({ style: Style.Dark }).catch(() => {})
+      StatusBar.setBackgroundColor({ color: '#020617' }).catch(() => {})
+    }
+  }, [isStudent])
 
   // Clear errors and mismatch flags when switching portal or mode
   const handlePortalChange = (newPortal: PortalRole) => {
@@ -234,11 +248,17 @@ export default function LoginPage() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col justify-center items-center p-4 py-8 transition-colors duration-300 ${
+      className={`min-h-screen min-h-[100dvh] flex flex-col justify-center items-center p-4 transition-colors duration-300 ${
         isStudent
           ? 'bg-gradient-to-br from-slate-50 via-sky-50 to-indigo-100 text-slate-800'
           : 'bg-gradient-to-br from-slate-950 via-slate-900 to-zinc-950 text-slate-100'
       }`}
+      style={{
+        paddingTop: 'calc(1.5rem + env(safe-area-inset-top, 0px))',
+        paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom, 0px))',
+        paddingLeft: 'calc(1rem + env(safe-area-inset-left, 0px))',
+        paddingRight: 'calc(1rem + env(safe-area-inset-right, 0px))',
+      }}
     >
       <div
         className={`w-full max-w-md rounded-3xl p-6 sm:p-8 transition-all duration-300 ${

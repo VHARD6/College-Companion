@@ -63,9 +63,10 @@ function NativeMobileHandler() {
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return
 
-    // Configure status bar
-    StatusBar.setStyle({ style: Style.Dark }).catch(() => {})
-    StatusBar.setBackgroundColor({ color: '#2563eb' }).catch(() => {})
+    // Configure status bar for clean mobile UX (dark icons on light header, matching Instagram/YouTube)
+    StatusBar.setOverlaysWebView({ overlay: false }).catch(() => {})
+    StatusBar.setStyle({ style: Style.Light }).catch(() => {})
+    StatusBar.setBackgroundColor({ color: '#ffffff' }).catch(() => {})
 
     // Hide splash screen once React has mounted
     SplashScreen.hide().catch(() => {})
@@ -171,9 +172,12 @@ export default function App() {
         </Suspense>
       </BrowserRouter>
 
-      {/* Global toast notifications */}
+      {/* Global toast notifications with safe area top offset */}
       <Toaster
         position="top-center"
+        containerStyle={{
+          top: 'calc(1rem + env(safe-area-inset-top, 0px))',
+        }}
         toastOptions={{
           duration: 3000,
           style: { borderRadius: '12px', fontSize: '14px' },

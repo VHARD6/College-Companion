@@ -111,7 +111,10 @@ export default function ReportsPage() {
       <TopBar title="Reports & Audit Log" showBack />
 
       {/* Tab Switcher */}
-      <div className="flex bg-white border-b border-gray-200 sticky top-[53px] z-10">
+      <div
+        className="flex bg-white border-b border-gray-200 sticky z-10"
+        style={{ top: 'var(--topbar-height, 53px)' }}
+      >
         <button
           type="button"
           className={`flex-1 py-3 text-xs sm:text-sm font-semibold border-b-2 flex items-center justify-center gap-1.5 transition-colors ${

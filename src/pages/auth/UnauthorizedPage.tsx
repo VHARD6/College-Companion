@@ -16,7 +16,15 @@ export default function UnauthorizedPage() {
     : null
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4 text-center">
+    <div
+      className="min-h-screen min-h-[100dvh] bg-slate-50 flex flex-col items-center justify-center p-4 text-center"
+      style={{
+        paddingTop: 'calc(1.5rem + env(safe-area-inset-top, 0px))',
+        paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom, 0px))',
+        paddingLeft: 'calc(1rem + env(safe-area-inset-left, 0px))',
+        paddingRight: 'calc(1rem + env(safe-area-inset-right, 0px))',
+      }}
+    >
       <div className="max-w-md w-full bg-white rounded-3xl border border-gray-200 p-8 shadow-xl space-y-4">
         <div className="w-16 h-16 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center mx-auto">
           <ShieldAlert size={36} />
