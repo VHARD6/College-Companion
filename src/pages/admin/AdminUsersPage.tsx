@@ -17,8 +17,10 @@ import CsvImportCard from '../../components/admin/CsvImportCard'
 import UserEnrollmentModal from '../../components/admin/UserEnrollmentModal'
 import BulkClassAssignModal from '../../components/admin/BulkClassAssignModal'
 import AddUserCard from '../../components/admin/AddUserCard'
+import { useAuth } from '../../hooks/useAuth'
 
 export default function AdminUsersPage() {
+  const { profile } = useAuth()
   const queryClient = useQueryClient()
   const [showAddForm, setShowAddForm] = useState(false)
   const [showCsvImport, setShowCsvImport] = useState(false)
@@ -171,20 +173,22 @@ export default function AdminUsersPage() {
     setEditingUser(user)
   }
 
-  // Toggle user active status
+  // Toggle user active status via secure RPC
   const toggleActiveMutation = useMutation({
     mutationFn: async ({ userId, is_active }: { userId: string; is_active: boolean }) => {
-      const { error } = await supabase
-        .from('profiles')
-        .update({ is_active: !is_active })
-        .eq('id', userId)
+      const { data, error } = await supabase.rpc('admin_toggle_user_status', {
+        p_user_id: userId,
+        p_is_active: !is_active,
+      })
       if (error) throw error
+      return data
     },
-    onSuccess: () => {
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['admin-users'] })
-      toast.success('User status updated')
+      queryClient.invalidateQueries({ queryKey: ['admin-stats'] })
+      toast.success(variables.is_active ? 'Account deactivated' : 'Account activated')
     },
-    onError: (err: any) => toast.error(err.message),
+    onError: (err: any) => toast.error(err.message ?? 'Failed to update user status'),
   })
 
   // Paginated user list
@@ -521,7 +525,19 @@ export default function AdminUsersPage() {
 
                       <button
                         type="button"
-                        className="text-xs text-gray-500 hover:text-gray-800 px-2 py-1 rounded-lg hover:bg-gray-100 transition-colors"
+                        disabled={user.id === profile?.id && user.is_active}
+                        title={
+                          user.id === profile?.id && user.is_active
+                            ? 'Cannot deactivate your own administrator account'
+                            : user.is_active
+                              ? 'Deactivate account'
+                              : 'Activate account'
+                        }
+                        className={`text-xs px-2 py-1 rounded-lg transition-colors ${
+                          user.id === profile?.id && user.is_active
+                            ? 'text-gray-300 cursor-not-allowed'
+                            : 'text-gray-500 hover:text-gray-800 hover:bg-gray-100'
+                        }`}
                         onClick={() =>
                           toggleActiveMutation.mutate({ userId: user.id, is_active: user.is_active })
                         }

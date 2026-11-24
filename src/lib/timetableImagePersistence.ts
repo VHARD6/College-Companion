@@ -350,11 +350,23 @@ export function isValidDownloadUrl(url: string | null | undefined): boolean {
   ) {
     return false
   }
-  return (
-    trimmed.startsWith('http://') ||
-    trimmed.startsWith('https://') ||
-    trimmed.startsWith('blob:')
-  )
+  // Allow HTTPS and Blob URLs
+  if (trimmed.startsWith('https://') || trimmed.startsWith('blob:')) {
+    return true
+  }
+  // Allow local development HTTP (localhost / 127.0.0.1)
+  if (
+    trimmed.startsWith('http://localhost:') ||
+    trimmed.startsWith('http://localhost/') ||
+    trimmed === 'http://localhost' ||
+    trimmed.startsWith('http://127.0.0.1:') ||
+    trimmed.startsWith('http://127.0.0.1/') ||
+    trimmed === 'http://127.0.0.1'
+  ) {
+    return true
+  }
+
+  return false
 }
 
 /**

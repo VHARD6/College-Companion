@@ -29,11 +29,22 @@ export default function AdminSettingsPage() {
 
   const updateMutation = useMutation({
     mutationFn: async () => {
+      const numThreshold = Number(threshold)
+      const numCorrection = Number(correctionHrs)
+
+      if (isNaN(numThreshold) || numThreshold < 1 || numThreshold > 100) {
+        throw new Error('Minimum Attendance Threshold must be between 1% and 100%.')
+      }
+
+      if (isNaN(numCorrection) || numCorrection < 1 || numCorrection > 720) {
+        throw new Error('Correction window must be between 1 and 720 hours (30 days).')
+      }
+
       const { error } = await supabase
         .from('attendance_policy')
         .update({
-          threshold_percent: Number(threshold),
-          correction_window_hrs: Number(correctionHrs),
+          threshold_percent: Math.floor(numThreshold),
+          correction_window_hrs: Math.floor(numCorrection),
         })
         .eq('id', policy!.id)
       if (error) throw error
