@@ -7,6 +7,8 @@ import {
   calcWhatIf,
   classifyStatus,
   computeSubjectAttendanceSummaries,
+  calcAttendanceStreak,
+  calcWhatIfSummary,
 } from '../src/lib/attendance.ts'
 
 describe('Attendance Formulas & Edge Cases Test Suite', () => {
@@ -206,4 +208,56 @@ describe('Attendance Formulas & Edge Cases Test Suite', () => {
       assert.equal(result[0].percent, 100)
     })
   })
+
+  describe('calcAttendanceStreak', () => {
+    it('returns zero streaks for empty input', () => {
+      assert.deepEqual(calcAttendanceStreak([]), { currentStreak: 0, longestStreak: 0 })
+    })
+
+    it('computes current and longest streaks from newest-first statuses', () => {
+      assert.deepEqual(
+        calcAttendanceStreak(['present', 'present', 'absent', 'present', 'present', 'present']),
+        { currentStreak: 2, longestStreak: 3 }
+      )
+    })
+
+    it('returns currentStreak 0 when most recent class was absent', () => {
+      assert.deepEqual(
+        calcAttendanceStreak(['absent', 'present', 'present']),
+        { currentStreak: 0, longestStreak: 2 }
+      )
+    })
+  })
+
+  describe('calcWhatIfSummary', () => {
+    it('projects attending and skipping classes together', () => {
+      // 6/10 (60%). Attend 4, skip 0 -> 10/14 = 71.4% (warning), needs 2 more to reach 75%
+      const res = calcWhatIfSummary(6, 10, 4, 0, 75)
+      assert.equal(res.projectedAttended, 10)
+      assert.equal(res.projectedHeld, 14)
+      assert.equal(res.projectedPercent, 71.4)
+      assert.equal(res.status, 'warning')
+      assert.equal(res.skippableAfter, 0)
+      assert.equal(res.neededAfter, 2)
+    })
+
+    it('computes skippable classes when projection crosses above threshold', () => {
+      // 9/10 (90%). Attend 3, skip 1 -> 12/14 = 85.7% (safe), can skip 2 more (floor(1200/75 - 14) = 2)
+      const res = calcWhatIfSummary(9, 10, 3, 1, 75)
+      assert.equal(res.projectedAttended, 12)
+      assert.equal(res.projectedHeld, 14)
+      assert.equal(res.projectedPercent, 85.7)
+      assert.equal(res.status, 'safe')
+      assert.equal(res.skippableAfter, 2)
+      assert.equal(res.neededAfter, 0)
+    })
+
+    it('clamps negative simulation inputs to 0 safely', () => {
+      const res = calcWhatIfSummary(5, 10, -3, NaN, 75)
+      assert.equal(res.projectedAttended, 5)
+      assert.equal(res.projectedHeld, 10)
+      assert.equal(res.projectedPercent, 50)
+    })
+  })
 })
+

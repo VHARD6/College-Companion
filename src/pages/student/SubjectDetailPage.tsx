@@ -6,9 +6,10 @@ import TopBar from '../../components/ui/TopBar'
 import Badge from '../../components/ui/Badge'
 import Spinner from '../../components/ui/Spinner'
 import Button from '../../components/ui/Button'
-import { calcPercent, calcSkippable, calcNeeded } from '../../lib/attendance'
+import { calcPercent, calcSkippable, calcNeeded, calcAttendanceStreak } from '../../lib/attendance'
 import { formatDate } from '../../lib/utils'
-import { AlertCircle, RefreshCw } from 'lucide-react'
+import { AlertCircle, RefreshCw, Flame } from 'lucide-react'
+import WhatIfSimulatorCard from '../../components/student/WhatIfSimulatorCard'
 
 const DEFAULT_THRESHOLD = 75
 
@@ -136,6 +137,7 @@ export default function SubjectDetailPage() {
   const skippable = calcSkippable(attended, held, threshold)
   const needed = calcNeeded(attended, held, threshold)
   const isSafe = percent !== null && percent >= threshold
+  const streak = calcAttendanceStreak((records ?? []).map(r => r.attendance))
 
   return (
     <div>
@@ -175,7 +177,19 @@ export default function SubjectDetailPage() {
         {/* Summary card */}
         {!hasError && (
           <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm">
-            <p className="text-xs text-gray-500 mb-1">{subject?.code} · {subject?.type}</p>
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <p className="text-xs text-gray-500">{subject?.code} · {subject?.type}</p>
+              {held > 0 && (
+                <div className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-700 border border-orange-100">
+                  <Flame size={12} className={streak.currentStreak > 0 ? 'text-orange-500' : 'text-gray-400'} />
+                  <span>
+                    {streak.currentStreak > 0
+                      ? `${streak.currentStreak}-class streak`
+                      : `Best: ${streak.longestStreak}`}
+                  </span>
+                </div>
+              )}
+            </div>
             <div className="flex items-end gap-2 mb-3">
               <span className="text-4xl font-black text-gray-900">
                 {percent !== null ? `${percent}%` : '--'}
@@ -209,6 +223,16 @@ export default function SubjectDetailPage() {
               )}
             </div>
           </div>
+        )}
+
+        {/* Interactive What-If Simulator */}
+        {!hasError && student?.class_id && (
+          <WhatIfSimulatorCard
+            attended={attended}
+            held={held}
+            currentPercent={percent}
+            threshold={threshold}
+          />
         )}
 
         {/* Session log */}
