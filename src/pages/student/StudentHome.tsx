@@ -151,7 +151,7 @@ export default function StudentHome() {
             <div className="bg-red-50 border border-red-200 rounded-2xl p-4 text-center space-y-2">
               <AlertCircle size={24} className="text-red-500 mx-auto" />
               <p className="font-semibold text-red-900 text-sm">Failed to load attendance records</p>
-              <p className="text-xs text-red-600">{errorMessage || 'Database query failure'}</p>
+              <p className="text-xs text-red-600">{errorMessage || 'Unable to load your attendance right now. Please check your connection and try again.'}</p>
               <Button
                 size="sm"
                 variant="outline"
