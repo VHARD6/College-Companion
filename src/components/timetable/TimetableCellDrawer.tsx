@@ -251,7 +251,7 @@ export default function TimetableCellDrawer({
                 }}
                 className={`flex flex-col items-center justify-center p-2.5 rounded-xl border text-xs font-medium transition-all ${
                   entryType === 'lecture'
-                    ? 'border-blue-600 bg-blue-50 text-blue-700 shadow-xs'
+                    ? 'border-brand-600 bg-brand-50 text-brand-700 shadow-xs'
                     : 'border-gray-200 text-gray-600 hover:bg-gray-50'
                 }`}
               >
@@ -352,7 +352,7 @@ export default function TimetableCellDrawer({
                   type="checkbox"
                   checked={isFullWidthBreak}
                   onChange={e => setIsFullWidthBreak(e.target.checked)}
-                  className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 h-4 w-4"
+                  className="rounded border-gray-300 text-brand-600 focus:ring-brand-500 h-4 w-4"
                 />
                 <span className="font-medium">Full-Width Break (Spans all branch columns)</span>
               </label>
@@ -395,7 +395,7 @@ export default function TimetableCellDrawer({
                   <h4 className="text-xs font-bold uppercase text-gray-700 tracking-wider">
                     Batch-Wise Practical Allocations
                   </h4>
-                  <p className="text-[11px] text-gray-500">
+                  <p className="text-xs text-gray-500">
                     Define lab subjects, faculty, and labs running concurrently.
                   </p>
                 </div>

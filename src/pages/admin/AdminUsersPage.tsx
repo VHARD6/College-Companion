@@ -270,7 +270,7 @@ export default function AdminUsersPage() {
           <div className="relative">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"
               placeholder="Search by name or roll no..."
               value={search}
               onChange={e => {
@@ -288,7 +288,7 @@ export default function AdminUsersPage() {
                   type="button"
                   className={`px-3 py-1 text-xs rounded-full capitalize font-medium transition-colors ${
                     roleFilter === r
-                      ? 'bg-blue-600 text-white'
+                      ? 'bg-brand-600 text-white'
                       : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-100'
                   }`}
                   onClick={() => {
@@ -312,7 +312,7 @@ export default function AdminUsersPage() {
           <div className="grid grid-cols-2 gap-2 pt-0.5">
             <select
               aria-label="Filter by branch"
-              className="w-full text-xs rounded-xl border border-gray-200 bg-white px-2.5 py-1.5 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full text-xs rounded-xl border border-gray-200 bg-white px-2.5 py-1.5 text-gray-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
               value={branchFilter}
               onChange={e => {
                 setBranchFilter(e.target.value)
@@ -329,7 +329,7 @@ export default function AdminUsersPage() {
 
             <select
               aria-label="Filter by semester"
-              className="w-full text-xs rounded-xl border border-gray-200 bg-white px-2.5 py-1.5 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full text-xs rounded-xl border border-gray-200 bg-white px-2.5 py-1.5 text-gray-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
               value={semesterFilter}
               onChange={e => {
                 setSemesterFilter(e.target.value)
@@ -393,7 +393,7 @@ export default function AdminUsersPage() {
                       type="checkbox"
                       checked={allPageSelected}
                       onChange={toggleSelectAllPage}
-                      className="rounded text-blue-600 focus:ring-blue-500 h-4 w-4"
+                      className="rounded text-brand-600 focus:ring-brand-500 h-4 w-4"
                     />
                     <span>Select all students on this page ({pageStudentIds.length})</span>
                   </label>
@@ -401,7 +401,7 @@ export default function AdminUsersPage() {
                     <button
                       type="button"
                       onClick={() => setSelectedStudentIds([])}
-                      className="text-gray-500 hover:text-gray-900 underline text-[11px]"
+                      className="text-gray-500 hover:text-gray-900 underline text-xs"
                     >
                       Clear all ({selectedStudentIds.length})
                     </button>
@@ -430,7 +430,7 @@ export default function AdminUsersPage() {
                 <div
                   key={user.id}
                   className={`bg-white rounded-2xl border p-3.5 shadow-2xs space-y-2 transition-colors ${
-                    isSelected ? 'border-blue-500 bg-blue-50/20' : 'border-gray-200 hover:border-gray-300'
+                    isSelected ? 'border-brand-500 bg-brand-50/20' : 'border-gray-200 hover:border-gray-300'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -439,7 +439,7 @@ export default function AdminUsersPage() {
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => toggleSelectStudent(studentRec.id)}
-                        className="mt-1 rounded text-blue-600 focus:ring-blue-500 h-4 w-4 shrink-0 cursor-pointer"
+                        className="mt-1 rounded text-brand-600 focus:ring-brand-500 h-4 w-4 shrink-0 cursor-pointer"
                         aria-label={`Select ${user.name}`}
                       />
                     )}
@@ -465,13 +465,13 @@ export default function AdminUsersPage() {
                                 {studentRec.batches?.name && ` · ${studentRec.batches.name}`}
                               </p>
                               {studentRec.classes?.departments?.name && (
-                                <p className="text-blue-600 text-[11px] font-medium">
+                                <p className="text-brand-600 text-xs font-medium">
                                   Branch: {studentRec.classes.departments.name}
                                 </p>
                               )}
                             </div>
                           ) : (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-100 text-amber-800">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-amber-100 text-amber-800">
                               ⚠ Class Enrollment Pending
                               {studentRec?.roll_no ? ` (Roll: ${studentRec.roll_no})` : ''}
                             </span>
@@ -489,13 +489,13 @@ export default function AdminUsersPage() {
                               </p>
                               <Link
                                 to="/admin/assignments"
-                                className="inline-flex items-center gap-1 text-[11px] text-blue-600 hover:text-blue-800 hover:underline font-medium"
+                                className="inline-flex items-center gap-1 text-xs text-brand-600 hover:text-brand-800 hover:underline font-medium"
                               >
                                 <span>Assign Subjects &amp; Classes →</span>
                               </Link>
                             </div>
                           ) : (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-100 text-amber-800">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-amber-100 text-amber-800">
                               ⚠ Department Pending
                             </span>
                           )}
@@ -514,7 +514,7 @@ export default function AdminUsersPage() {
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         type="button"
-                        className="inline-flex items-center gap-1 text-xs text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-lg font-medium transition-colors"
+                        className="inline-flex items-center gap-1 text-xs text-brand-600 hover:text-brand-800 bg-brand-50 hover:bg-brand-100 px-2.5 py-1 rounded-lg font-medium transition-colors"
                         onClick={() => handleOpenEdit(user)}
                       >
                         <Edit3 size={12} />
@@ -565,7 +565,7 @@ export default function AdminUsersPage() {
         {selectedStudentIds.length > 0 && (
           <div className="fixed bottom-4 left-1/2 -translate-x-1/2 max-w-md w-[92%] bg-gray-900 text-white rounded-2xl p-3.5 shadow-2xl flex items-center justify-between z-40 animate-in slide-in-from-bottom-4">
             <div className="flex items-center gap-2">
-              <span className="bg-blue-600 text-white text-xs px-2.5 py-0.5 rounded-full font-bold">
+              <span className="bg-brand-600 text-white text-xs px-2.5 py-0.5 rounded-full font-bold">
                 {selectedStudentIds.length}
               </span>
               <span className="text-xs font-medium text-gray-200">
@@ -583,7 +583,7 @@ export default function AdminUsersPage() {
               <Button
                 size="sm"
                 onClick={() => setShowBulkAssign(true)}
-                className="bg-blue-600 hover:bg-blue-500 text-white shadow-md text-xs py-1.5 px-3 flex items-center gap-1"
+                className="bg-brand-600 hover:bg-brand-500 text-white shadow-md text-xs py-1.5 px-3 flex items-center gap-1"
               >
                 <Layers size={14} />
                 <span>Bulk Allot</span>

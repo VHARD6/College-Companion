@@ -85,13 +85,13 @@ export default function StudentHome() {
 
       <div className="p-4 space-y-4">
         {/* Greeting banner */}
-        <div className="bg-gradient-to-r from-blue-600 to-blue-500 rounded-2xl p-5 text-white shadow-sm">
+        <div className="bg-gradient-to-r from-brand-600 to-brand-500 rounded-2xl p-5 text-white shadow-sm">
           <p className="text-sm opacity-80">Good {greeting()},</p>
           <p className="text-xl font-bold">{profile?.name}</p>
 
           {/* Student Academic Enrollment Info Chip */}
           {student && student.class_id && (
-            <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-blue-100">
+            <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-brand-100">
               <span className="bg-white/20 backdrop-blur-xs px-2.5 py-0.5 rounded-full font-medium">
                 Roll No: {student.roll_no}
               </span>
@@ -122,11 +122,11 @@ export default function StudentHome() {
         {/* Quick links */}
         <div className="grid grid-cols-2 gap-3">
           <Link to="/student/attendance" className="bg-white rounded-2xl border border-gray-100 p-4 flex items-center gap-3 shadow-sm">
-            <BookOpen className="text-blue-600" size={22} />
+            <BookOpen className="text-brand-600" size={22} />
             <span className="font-medium text-sm">Attendance</span>
           </Link>
           <Link to="/student/timetable" className="bg-white rounded-2xl border border-gray-100 p-4 flex items-center gap-3 shadow-sm">
-            <Calendar className="text-blue-600" size={22} />
+            <Calendar className="text-brand-600" size={22} />
             <span className="font-medium text-sm">Timetable</span>
           </Link>
         </div>
@@ -156,9 +156,9 @@ export default function StudentHome() {
               </Button>
             </div>
           ) : !student || !student.class_id ? (
-            <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-center space-y-1.5">
-              <p className="font-semibold text-blue-900 text-sm">Enrollment Pending</p>
-              <p className="text-xs text-blue-700 leading-relaxed">
+            <div className="bg-brand-50 border border-brand-200 rounded-2xl p-4 text-center space-y-1.5">
+              <p className="font-semibold text-brand-900 text-sm">Enrollment Pending</p>
+              <p className="text-xs text-brand-700 leading-relaxed">
                 Your student profile is active! You have not been assigned to a class division yet.
                 Please contact your college administrator to complete your class enrollment.
               </p>

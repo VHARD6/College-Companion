@@ -142,7 +142,7 @@ export default function TimetablePage() {
             onClick={() => setActiveTab('studio')}
             className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-bold transition-all ${
               activeTab === 'studio'
-                ? 'bg-white text-blue-600 shadow-xs'
+                ? 'bg-white text-brand-600 shadow-xs'
                 : 'text-gray-600 hover:text-gray-900'
             }`}
           >
@@ -155,7 +155,7 @@ export default function TimetablePage() {
             onClick={() => setActiveTab('legacy')}
             className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-bold transition-all ${
               activeTab === 'legacy'
-                ? 'bg-white text-blue-600 shadow-xs'
+                ? 'bg-white text-brand-600 shadow-xs'
                 : 'text-gray-600 hover:text-gray-900'
             }`}
           >
@@ -255,13 +255,13 @@ export default function TimetablePage() {
               {(slotsError as any)?.details && (
                 <div>
                   <span className="font-semibold text-gray-700">Details: </span>
-                  <span className="text-gray-600 font-mono text-[11px]">{(slotsError as any).details}</span>
+                  <span className="text-gray-600 font-mono text-xs">{(slotsError as any).details}</span>
                 </div>
               )}
               {(slotsError as any)?.hint && (
                 <div>
                   <span className="font-semibold text-gray-700">Hint: </span>
-                  <span className="text-gray-600 font-mono text-[11px]">{(slotsError as any).hint}</span>
+                  <span className="text-gray-600 font-mono text-xs">{(slotsError as any).hint}</span>
                 </div>
               )}
             </div>
@@ -299,7 +299,7 @@ export default function TimetablePage() {
                           <p className="font-medium text-gray-900 text-sm">
                             {subj} <span className="text-gray-500 text-xs">({cls}{batch ? ` · ${batch}` : ''})</span>
                           </p>
-                          <p className="text-xs text-blue-600 font-medium">Prof. {prof}</p>
+                          <p className="text-xs text-brand-600 font-medium">Prof. {prof}</p>
                           <p className="text-xs text-gray-400 mt-0.5">
                             {formatTime(slot.start_time)} – {formatTime(slot.end_time)}
                             {slot.room ? ` · Room ${slot.room}` : ''}

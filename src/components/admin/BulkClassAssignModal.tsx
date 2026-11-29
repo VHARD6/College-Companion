@@ -158,7 +158,7 @@ export default function BulkClassAssignModal({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-gray-100 pb-3">
           <div className="flex items-center gap-2">
-            <div className="p-2 bg-blue-100 text-blue-700 rounded-xl">
+            <div className="p-2 bg-brand-100 text-brand-700 rounded-xl">
               <Layers size={18} />
             </div>
             <div>
@@ -180,8 +180,8 @@ export default function BulkClassAssignModal({
         </div>
 
         {/* Selected count banner */}
-        <div className="bg-blue-50 border border-blue-200/80 rounded-2xl p-3 flex items-center gap-2 text-xs text-blue-900">
-          <Users size={16} className="text-blue-600 shrink-0" />
+        <div className="bg-brand-50 border border-brand-200/80 rounded-2xl p-3 flex items-center gap-2 text-xs text-brand-900">
+          <Users size={16} className="text-brand-600 shrink-0" />
           <span>
             Targeting <strong>{selectedStudentIds.length}</strong> selected student
             {selectedStudentIds.length > 1 ? 's' : ''} for atomic allotment.
@@ -260,9 +260,9 @@ export default function BulkClassAssignModal({
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-semibold text-gray-900">{selectedClass.name} — Sem {selectedClass.semester}</p>
-                <p className="text-gray-500 text-[11px]">{branchName ?? 'Academic Division'}</p>
+                <p className="text-gray-500 text-xs">{branchName ?? 'Academic Division'}</p>
               </div>
-              <span className="inline-flex items-center gap-1 text-[11px] text-green-700 bg-green-50 px-2 py-0.5 rounded-md font-medium border border-green-200">
+              <span className="inline-flex items-center gap-1 text-xs text-green-700 bg-green-50 px-2 py-0.5 rounded-md font-medium border border-green-200">
                 <CheckCircle2 size={12} /> Target Ready
               </span>
             </div>
@@ -270,14 +270,14 @@ export default function BulkClassAssignModal({
             {allottedSubjects && allottedSubjects.length > 0 && (
               <div className="pt-2 border-t border-gray-200">
                 <p className="font-semibold text-gray-700 flex items-center gap-1.5 mb-1.5">
-                  <BookOpen size={13} className="text-blue-600" />
+                  <BookOpen size={13} className="text-brand-600" />
                   <span>Dynamic Allotted Subjects ({allottedSubjects.length})</span>
                 </p>
                 <div className="flex flex-wrap gap-1">
                   {allottedSubjects.map(s => (
                     <span
                       key={s.id}
-                      className="inline-flex items-center px-2 py-0.5 rounded-md bg-white border border-gray-200 text-gray-800 font-medium text-[11px] shadow-2xs"
+                      className="inline-flex items-center px-2 py-0.5 rounded-md bg-white border border-gray-200 text-gray-800 font-medium text-xs shadow-2xs"
                       title={`${s.name} (${s.code})`}
                     >
                       {s.code || s.name}
@@ -303,13 +303,13 @@ export default function BulkClassAssignModal({
                 value="auto"
                 checked={batchStrategy === 'auto'}
                 onChange={() => setBatchStrategy('auto')}
-                className="mt-0.5 text-blue-600 focus:ring-blue-500"
+                className="mt-0.5 text-brand-600 focus:ring-brand-500"
               />
               <div className="text-xs">
                 <p className="font-semibold text-gray-900">
                   Auto-distribute evenly across batches
                 </p>
-                <p className="text-gray-500 text-[11px] mt-0.5">
+                <p className="text-gray-500 text-xs mt-0.5">
                   Distributes selected students across available batches (e.g. Batch 1, Batch 2) in round-robin fashion.
                 </p>
               </div>
@@ -322,7 +322,7 @@ export default function BulkClassAssignModal({
                 value="specific"
                 checked={batchStrategy === 'specific'}
                 onChange={() => setBatchStrategy('specific')}
-                className="mt-0.5 text-blue-600 focus:ring-blue-500"
+                className="mt-0.5 text-brand-600 focus:ring-brand-500"
               />
               <div className="text-xs flex-1">
                 <p className="font-semibold text-gray-900">
@@ -348,11 +348,11 @@ export default function BulkClassAssignModal({
                 value="none"
                 checked={batchStrategy === 'none'}
                 onChange={() => setBatchStrategy('none')}
-                className="mt-0.5 text-blue-600 focus:ring-blue-500"
+                className="mt-0.5 text-brand-600 focus:ring-brand-500"
               />
               <div className="text-xs">
                 <p className="font-semibold text-gray-900">Whole Class Only (No Batch)</p>
-                <p className="text-gray-500 text-[11px] mt-0.5">
+                <p className="text-gray-500 text-xs mt-0.5">
                   Leaves practical batch unassigned for lecture-only or general attendance.
                 </p>
               </div>

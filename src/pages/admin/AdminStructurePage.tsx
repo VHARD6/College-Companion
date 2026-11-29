@@ -352,7 +352,7 @@ export default function AdminStructurePage() {
             type="button"
             className={`flex-1 py-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors ${
               activeTab === t.key
-                ? 'border-blue-600 text-blue-600'
+                ? 'border-brand-600 text-brand-600'
                 : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
             onClick={() => setActiveTab(t.key)}
@@ -398,7 +398,7 @@ export default function AdminStructurePage() {
                     <div className="flex items-center gap-1">
                       <button
                         type="button"
-                        className="text-gray-400 hover:text-blue-600 p-1.5 rounded-lg transition-colors"
+                        className="text-gray-400 hover:text-brand-600 p-1.5 rounded-lg transition-colors"
                         title="Edit Department"
                         onClick={() => setEditingDept({ ...d })}
                       >
@@ -484,7 +484,7 @@ export default function AdminStructurePage() {
                       <Badge variant="blue">Sem {c.semester}</Badge>
                       <button
                         type="button"
-                        className="text-gray-400 hover:text-blue-600 p-1.5 rounded-lg transition-colors"
+                        className="text-gray-400 hover:text-brand-600 p-1.5 rounded-lg transition-colors"
                         title="Edit Class"
                         onClick={() => setEditingClass({ ...c })}
                       >
@@ -555,7 +555,7 @@ export default function AdminStructurePage() {
                       <Badge variant="green">Batch</Badge>
                       <button
                         type="button"
-                        className="text-gray-400 hover:text-blue-600 p-1.5 rounded-lg transition-colors"
+                        className="text-gray-400 hover:text-brand-600 p-1.5 rounded-lg transition-colors"
                         title="Edit Batch"
                         onClick={() => setEditingBatch({ ...b })}
                       >
@@ -656,7 +656,7 @@ export default function AdminStructurePage() {
                       </Badge>
                       <button
                         type="button"
-                        className="text-gray-400 hover:text-blue-600 p-1.5 rounded-lg transition-colors"
+                        className="text-gray-400 hover:text-brand-600 p-1.5 rounded-lg transition-colors"
                         title="Edit Subject"
                         onClick={() => setEditingSubject({ ...s })}
                       >

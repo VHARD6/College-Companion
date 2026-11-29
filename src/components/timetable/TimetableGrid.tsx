@@ -120,7 +120,7 @@ export default function TimetableGrid({
                 >
                   <td className="p-2.5 text-xs font-bold text-amber-900 border-r border-amber-200 sticky left-0 bg-amber-50/90 z-10">
                     <div>{period.start_time} - {period.end_time}</div>
-                    <div className="text-[10px] font-normal text-amber-700">Period {period.period_order}</div>
+                    <div className="text-xs font-normal text-amber-700">Period {period.period_order}</div>
                   </td>
                   <td
                     colSpan={columns.length}
@@ -140,7 +140,7 @@ export default function TimetableGrid({
                 {/* Sticky Period/Time cell */}
                 <td className="p-3 text-xs border-r border-gray-200 font-medium text-gray-700 sticky left-0 bg-white z-10">
                   <div className="font-bold text-gray-900">{period.start_time} - {period.end_time}</div>
-                  <div className="text-[11px] text-gray-400">Period {period.period_order}</div>
+                  <div className="text-xs text-gray-400">Period {period.period_order}</div>
                 </td>
 
                 {/* Branch Columns */}
@@ -176,9 +176,9 @@ export default function TimetableGrid({
                         key={col.id}
                         rowSpan={1}
                         onClick={() => onCellClick(col, period)}
-                        className="p-2 border-r border-gray-200 last:border-r-0 cursor-pointer group hover:bg-blue-50/30 transition-colors"
+                        className="p-2 border-r border-gray-200 last:border-r-0 cursor-pointer group hover:bg-brand-50/30 transition-colors"
                       >
-                        <div className="h-16 rounded-xl border border-dashed border-gray-200 flex items-center justify-center text-gray-300 group-hover:border-blue-400 group-hover:text-blue-500 transition-colors">
+                        <div className="h-16 rounded-xl border border-dashed border-gray-200 flex items-center justify-center text-gray-300 group-hover:border-brand-400 group-hover:text-brand-500 transition-colors">
                           <Plus size={16} />
                         </div>
                       </td>
@@ -201,12 +201,12 @@ export default function TimetableGrid({
                             ? 'bg-indigo-50/70 border-indigo-200 text-indigo-950 hover:bg-indigo-100/70'
                             : entry.entry_type === 'tutorial'
                             ? 'bg-emerald-50/70 border-emerald-200 text-emerald-950 hover:bg-emerald-100/70'
-                            : 'bg-blue-50/70 border-blue-200 text-blue-950 hover:bg-blue-100/70'
+                            : 'bg-brand-50/70 border-brand-200 text-brand-900 hover:bg-brand-100/70'
                         }`}
                       >
                         {/* Top bar of card */}
                         <div className="flex items-center justify-between mb-1">
-                          <span className="inline-flex items-center gap-1 font-semibold text-[10px] uppercase tracking-wider text-gray-500">
+                          <span className="inline-flex items-center gap-1 font-semibold text-xs uppercase tracking-wider text-gray-500">
                             {entry.entry_type === 'practical' ? (
                               <>
                                 <FlaskConical size={12} className="text-indigo-600" /> Lab ({rowSpan}h)
@@ -217,7 +217,7 @@ export default function TimetableGrid({
                               </>
                             ) : (
                               <>
-                                <BookOpen size={12} className="text-blue-600" /> Theory
+                                <BookOpen size={12} className="text-brand-600" /> Theory
                               </>
                             )}
                           </span>
@@ -241,13 +241,13 @@ export default function TimetableGrid({
                               return (
                                 <div
                                   key={sIdx}
-                                  className="text-[11px] bg-white/90 rounded-lg p-1.5 border border-indigo-100 shadow-2xs leading-tight"
+                                  className="text-xs bg-white/90 rounded-lg p-1.5 border border-indigo-100 shadow-2xs leading-tight"
                                 >
                                   <div className="font-bold text-indigo-900 truncate">
                                     {sBatch ? `${sBatch.name}: ` : ''}
                                     {sSubject?.code || sSubject?.name || 'Lab'}
                                   </div>
-                                  <div className="text-[10px] text-gray-600 truncate mt-0.5">
+                                  <div className="text-xs text-gray-600 truncate mt-0.5">
                                     {sProf ? `${profAbbr}` : 'TBA'} {sub.room ? `· ${sub.room}` : ''}
                                   </div>
                                 </div>
@@ -267,12 +267,12 @@ export default function TimetableGrid({
                                 <div className="font-bold text-gray-900 text-xs truncate">
                                   {sSubject?.name || 'Subject'}
                                 </div>
-                                <div className="text-[11px] font-medium text-gray-700 truncate">
+                                <div className="text-xs font-medium text-gray-700 truncate">
                                   {profAbbr || profName || 'Faculty'}
                                   {sub.room ? ` · ${sub.room}` : ''}
                                 </div>
                                 {sSubject?.code && (
-                                  <div className="text-[10px] text-gray-400 font-mono">
+                                  <div className="text-xs text-gray-400 font-mono">
                                     {sSubject.code}
                                   </div>
                                 )}

@@ -169,7 +169,7 @@ export default function CsvImportCard({
         <h3 className="font-bold text-gray-900 text-sm">Bulk Import Students via CSV</h3>
         <button
           type="button"
-          className="text-xs text-blue-600 hover:underline"
+          className="text-xs text-brand-600 hover:underline"
           onClick={() => {
             const firstClass = classes?.[0]?.name ?? 'CS-A'
             setCsvText(
@@ -186,7 +186,7 @@ export default function CsvImportCard({
       </p>
 
       <textarea
-        className="w-full font-mono text-xs border border-gray-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="w-full font-mono text-xs border border-gray-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-brand-500"
         rows={6}
         placeholder="name,email,password,roll_no,class_name,batch_name"
         value={csvText}

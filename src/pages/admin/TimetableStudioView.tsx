@@ -249,7 +249,7 @@ export default function TimetableStudioView() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
-              <Calendar className="text-blue-600" size={20} />
+              <Calendar className="text-brand-600" size={20} />
               Timetable Maker (Official Format)
             </h2>
             <p className="text-xs text-gray-500">
@@ -393,7 +393,7 @@ export default function TimetableStudioView() {
       <div className="space-y-2">
         <div className="flex items-center justify-between px-1">
           <span className="text-xs font-bold text-gray-600 uppercase tracking-wider flex items-center gap-1.5">
-            <FileCheck size={16} className="text-blue-600" />
+            <FileCheck size={16} className="text-brand-600" />
             Official Timetable Grid (Click any cell to edit)
           </span>
           <span className="text-xs text-gray-500 italic">
@@ -431,14 +431,14 @@ export default function TimetableStudioView() {
           <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden">
             <div className="px-5 py-3 border-b border-gray-200 flex items-center justify-between bg-gray-50">
               <h3 className="font-bold text-gray-900 text-sm flex items-center gap-2">
-                <Eye size={18} className="text-blue-600" />
+                <Eye size={18} className="text-brand-600" />
                 Rendered High-Resolution Image Preview ({formatDateForOfficialDisplay(selectedDate)})
               </h3>
               <div className="flex items-center gap-2">
                 <a
                   href={previewImageUrl}
                   download={`Timetable_${selectedDate}.png`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800 px-3 py-1.5 rounded-lg border border-blue-200 bg-white"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-800 px-3 py-1.5 rounded-lg border border-brand-200 bg-white"
                 >
                   <Download size={14} />
                   Download PNG

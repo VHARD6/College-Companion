@@ -178,11 +178,11 @@ export default function ProfessorHome() {
 
       <div className="p-4 space-y-4 max-w-lg mx-auto w-full">
         {/* Greeting Banner */}
-        <div className="bg-gradient-to-r from-indigo-600 to-blue-600 rounded-2xl p-5 text-white shadow-xs">
+        <div className="bg-gradient-to-r from-indigo-600 to-brand-600 rounded-2xl p-5 text-white shadow-xs">
           <p className="text-sm opacity-85">Good {greeting()},</p>
           <p className="text-xl font-bold">{profile?.name ?? 'Professor'}</p>
 
-          <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-blue-100">
+          <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-brand-100">
             {deptName && (
               <span className="bg-white/20 backdrop-blur-xs px-2.5 py-0.5 rounded-full font-medium">
                 Dept: {deptName}
@@ -252,15 +252,15 @@ export default function ProfessorHome() {
 
         {/* ─── STATE D: Professor Exists, but No Teaching Assignments Configured ─── */}
         {!isInitialLoading && !hasError && professor && assignments?.length === 0 && (
-          <div className="bg-blue-50 border border-blue-200 rounded-2xl p-5 space-y-3 shadow-xs">
+          <div className="bg-brand-50 border border-brand-200 rounded-2xl p-5 space-y-3 shadow-xs">
             <div className="flex items-start gap-3">
-              <BookOpen size={26} className="text-blue-600 shrink-0 mt-0.5" />
+              <BookOpen size={26} className="text-brand-600 shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <h3 className="font-semibold text-blue-950 text-sm">No Teaching Assignments Assigned</h3>
-                <p className="text-xs text-blue-800 leading-relaxed">
+                <h3 className="font-semibold text-brand-900 text-sm">No Teaching Assignments Assigned</h3>
+                <p className="text-xs text-brand-800 leading-relaxed">
                   Your faculty profile is active in <strong className="font-semibold">{deptName || 'your department'}</strong>, but no subjects or class divisions have been assigned to you yet.
                 </p>
-                <p className="text-xs text-blue-700 leading-relaxed pt-1">
+                <p className="text-xs text-brand-700 leading-relaxed pt-1">
                   College administrators assign professors to subjects and classes in <strong>Admin Portal &gt; Teaching Assignments</strong>.
                 </p>
               </div>
@@ -282,11 +282,11 @@ export default function ProfessorHome() {
             {/* Primary Action Card: Always Accessible Mark Attendance */}
             <Card
               onClick={() => navigate('/professor/mark')}
-              className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200 hover:border-blue-400 hover:shadow-md transition-all cursor-pointer p-4"
+              className="bg-gradient-to-r from-brand-50 to-indigo-50 border-brand-200 hover:border-brand-400 hover:shadow-md transition-all cursor-pointer p-4"
             >
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="bg-blue-600 text-white p-2.5 rounded-xl shrink-0 shadow-xs">
+                  <div className="bg-brand-600 text-white p-2.5 rounded-xl shrink-0 shadow-xs">
                     <ClipboardCheck size={24} />
                   </div>
                   <div>
@@ -297,7 +297,7 @@ export default function ProfessorHome() {
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <span className="text-xs bg-blue-600 text-white font-semibold px-3 py-1.5 rounded-xl shadow-xs">
+                  <span className="text-xs bg-brand-600 text-white font-semibold px-3 py-1.5 rounded-xl shadow-xs">
                     Start →
                   </span>
                 </div>
@@ -375,7 +375,7 @@ export default function ProfessorHome() {
                             navigate(`/professor/mark?assignmentId=${slot.teaching_assignment_id}`)
                           }
                         }}
-                        className="hover:shadow-md hover:border-blue-300 transition-all cursor-pointer"
+                        className="hover:shadow-md hover:border-brand-300 transition-all cursor-pointer"
                       >
                         <div className="flex items-center justify-between gap-3">
                           <div className="min-w-0 flex-1">
@@ -401,7 +401,7 @@ export default function ProfessorHome() {
                                 {session.status === 'submitted' ? 'Submitted' : 'Draft'}
                               </span>
                             ) : (
-                              <span className="text-xs px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 font-semibold">
+                              <span className="text-xs px-2.5 py-1 rounded-full bg-brand-100 text-brand-700 font-semibold">
                                 Mark Now
                               </span>
                             )}
@@ -451,7 +451,7 @@ export default function ProfessorHome() {
                     <Card
                       key={a.id}
                       onClick={() => navigate(`/professor/mark?assignmentId=${a.id}`)}
-                      className="hover:shadow-md hover:border-blue-300 transition-all cursor-pointer"
+                      className="hover:shadow-md hover:border-brand-300 transition-all cursor-pointer"
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div className="min-w-0 flex-1">
@@ -471,7 +471,7 @@ export default function ProfessorHome() {
                               className={`px-2 py-0.5 rounded-md font-medium ${
                                 batch
                                   ? 'bg-purple-100 text-purple-700'
-                                  : 'bg-blue-100 text-blue-700'
+                                  : 'bg-brand-100 text-brand-700'
                               }`}
                             >
                               {batch ? `Batch: ${batch.name}` : 'Theory (All Batches)'}
@@ -479,7 +479,7 @@ export default function ProfessorHome() {
                           </div>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="text-xs text-blue-600 font-medium flex items-center gap-0.5 hover:underline">
+                          <span className="text-xs text-brand-600 font-medium flex items-center gap-0.5 hover:underline">
                             Mark <ChevronRight size={14} />
                           </span>
                         </div>

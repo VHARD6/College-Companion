@@ -144,10 +144,10 @@ export default function OfficialCellEditorModal({
     <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="px-5 py-4 border-b border-gray-200 flex items-center justify-between bg-blue-50">
+        <div className="px-5 py-4 border-b border-gray-200 flex items-center justify-between bg-brand-50">
           <div>
             <h3 className="font-bold text-gray-900 text-lg">Edit Timetable Cell</h3>
-            <p className="text-xs text-blue-700 font-medium">
+            <p className="text-xs text-brand-700 font-medium">
               Branch: <span className="font-bold">{branch}</span> · Time: <span className="font-bold">{periodLabel}</span>
             </p>
           </div>
@@ -166,7 +166,7 @@ export default function OfficialCellEditorModal({
                 type="button"
                 onClick={() => setMode('theory')}
                 className={`py-2 px-3 rounded-xl border text-xs font-semibold text-center transition-colors ${
-                  mode === 'theory' ? 'bg-blue-600 text-white border-blue-600 shadow-xs' : 'bg-gray-50 text-gray-700 border-gray-200'
+                  mode === 'theory' ? 'bg-brand-600 text-white border-brand-600 shadow-xs' : 'bg-gray-50 text-gray-700 border-gray-200'
                 }`}
               >
                 Theory Lecture
@@ -209,7 +209,7 @@ export default function OfficialCellEditorModal({
             <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-3 flex items-center justify-between">
               <div>
                 <span className="text-xs font-bold text-amber-900 block">Practical Duration</span>
-                <span className="text-[11px] text-amber-700">1 Period for batch splits or 2 Periods for spanning labs</span>
+                <span className="text-xs text-amber-700">1 Period for batch splits or 2 Periods for spanning labs</span>
               </div>
               <div className="flex gap-1.5">
                 <button

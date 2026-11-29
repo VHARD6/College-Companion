@@ -44,7 +44,7 @@ export default function TimetableConflictList({ validation, onDismiss }: Props) 
           <ul className="space-y-1.5 ml-6 list-disc text-xs text-rose-800">
             {errors.map((err, idx) => (
               <li key={`err-${idx}`}>
-                <span className="font-mono font-bold text-[11px] bg-rose-100 px-1 py-0.5 rounded mr-1.5">
+                <span className="font-mono font-bold text-xs bg-rose-100 px-1 py-0.5 rounded mr-1.5">
                   {err.code}
                 </span>
                 {err.message}
@@ -66,7 +66,7 @@ export default function TimetableConflictList({ validation, onDismiss }: Props) 
           <ul className="space-y-1.5 ml-6 list-disc text-xs text-amber-800">
             {warnings.map((warn, idx) => (
               <li key={`warn-${idx}`}>
-                <span className="font-mono font-bold text-[11px] bg-amber-100 px-1 py-0.5 rounded mr-1.5">
+                <span className="font-mono font-bold text-xs bg-amber-100 px-1 py-0.5 rounded mr-1.5">
                   {warn.code}
                 </span>
                 {warn.message}

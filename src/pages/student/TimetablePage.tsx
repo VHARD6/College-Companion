@@ -210,7 +210,7 @@ export default function TimetablePage() {
             onClick={() => setActiveTab('schedule')}
             className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
               activeTab === 'schedule'
-                ? 'bg-white text-blue-600 shadow-xs'
+                ? 'bg-white text-brand-600 shadow-xs'
                 : 'text-gray-600 hover:text-gray-900'
             }`}
           >
@@ -223,7 +223,7 @@ export default function TimetablePage() {
             onClick={() => setActiveTab('master')}
             className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
               activeTab === 'master'
-                ? 'bg-white text-blue-600 shadow-xs'
+                ? 'bg-white text-brand-600 shadow-xs'
                 : 'text-gray-600 hover:text-gray-900'
             }`}
           >
@@ -240,7 +240,7 @@ export default function TimetablePage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h3 className="font-bold text-gray-900 text-sm flex items-center gap-1.5">
-                  <Calendar size={16} className="text-blue-600" />
+                  <Calendar size={16} className="text-brand-600" />
                   Master Timetable (Official College Format)
                 </h3>
                 <p className="text-xs text-gray-500">
@@ -272,7 +272,7 @@ export default function TimetablePage() {
             {/* Quick date chips if published dates exist */}
             {publishedDates.length > 0 && (
               <div className="pt-2 border-t border-gray-100 flex items-center gap-2 overflow-x-auto pb-1">
-                <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex-shrink-0">
+                <span className="text-xs font-bold text-gray-400 uppercase tracking-wider flex-shrink-0">
                   Dates:
                 </span>
                 {publishedDates.slice(0, 6).map(p => (
@@ -281,7 +281,7 @@ export default function TimetablePage() {
                     onClick={() => setSelectedDate(p.timetable_date)}
                     className={`text-xs px-2.5 py-1 rounded-lg border font-semibold whitespace-nowrap transition-colors ${
                       selectedDate === p.timetable_date
-                        ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                        ? 'bg-brand-600 text-white border-brand-600 shadow-xs'
                         : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
                     }`}
                   >
@@ -306,7 +306,7 @@ export default function TimetablePage() {
           {/* ─── Timetable Display State ──────────────────────────── */}
           {isTimetableLoading ? (
             <div className="flex flex-col items-center justify-center py-20 bg-white rounded-2xl border border-gray-100 shadow-xs">
-              <Spinner className="h-8 w-8 text-blue-600 mb-2" />
+              <Spinner className="h-8 w-8 text-brand-600 mb-2" />
               <p className="text-xs text-gray-500 font-medium">Loading published master timetable...</p>
             </div>
           ) : isTimetableError ? (
@@ -325,7 +325,7 @@ export default function TimetablePage() {
             </div>
           ) : !currentTimetable ? (
             <div className="bg-white rounded-2xl p-10 text-center border border-gray-200 shadow-xs space-y-3">
-              <div className="bg-blue-50 text-blue-600 p-3 rounded-2xl w-fit mx-auto">
+              <div className="bg-brand-50 text-brand-600 p-3 rounded-2xl w-fit mx-auto">
                 <Calendar size={28} />
               </div>
               <div>
@@ -362,7 +362,7 @@ export default function TimetablePage() {
                     <h4 className="font-bold text-gray-900 text-sm">
                       Master Timetable — {formatDateForOfficialDisplay(currentTimetable.timetable_date)}
                     </h4>
-                    <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    <span className="bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded-full">
                       {currentTimetable.class_name}
                     </span>
                   </div>
@@ -386,7 +386,7 @@ export default function TimetablePage() {
                     type="button"
                     onClick={handleDownload}
                     disabled={isDownloading}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-60 px-3 py-1.5 rounded-xl transition-colors shadow-xs active:scale-95"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 disabled:opacity-60 px-3 py-1.5 rounded-xl transition-colors shadow-xs active:scale-95"
                   >
                     {isDownloading ? (
                       <Loader2 size={13} className="animate-spin" />
@@ -458,13 +458,13 @@ export default function TimetablePage() {
                 {errorDetails && (
                   <div>
                     <span className="font-semibold text-gray-700">Details: </span>
-                    <span className="text-gray-600 font-mono text-[11px]">{errorDetails}</span>
+                    <span className="text-gray-600 font-mono text-xs">{errorDetails}</span>
                   </div>
                 )}
                 {errorHint && (
                   <div>
                     <span className="font-semibold text-gray-700">Hint: </span>
-                    <span className="text-gray-600 font-mono text-[11px]">{errorHint}</span>
+                    <span className="text-gray-600 font-mono text-xs">{errorHint}</span>
                   </div>
                 )}
               </div>
@@ -502,11 +502,11 @@ export default function TimetablePage() {
             byDay.map(({ day, idx, slots: daySlots }) => (
               <div key={day}>
                 <div className="flex items-center gap-2 mb-2">
-                  <h2 className={`text-sm font-semibold ${idx === today ? 'text-blue-600' : 'text-gray-500'} uppercase tracking-wide`}>
+                  <h2 className={`text-sm font-semibold ${idx === today ? 'text-brand-600' : 'text-gray-500'} uppercase tracking-wide`}>
                     {day}
                   </h2>
                   {idx === today && (
-                    <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">Today</span>
+                    <span className="text-xs bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full">Today</span>
                   )}
                 </div>
 

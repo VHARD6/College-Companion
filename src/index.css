@@ -2,5 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    @apply text-sm sm:text-base text-gray-900 antialiased;
+  }
+}
+
 /* Mobile-friendly tap targets */
 * { -webkit-tap-highlight-color: transparent; }

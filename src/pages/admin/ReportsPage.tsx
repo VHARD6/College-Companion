@@ -116,7 +116,7 @@ export default function ReportsPage() {
           type="button"
           className={`flex-1 py-3 text-xs sm:text-sm font-semibold border-b-2 flex items-center justify-center gap-1.5 transition-colors ${
             activeTab === 'sessions'
-              ? 'border-blue-600 text-blue-600'
+              ? 'border-brand-600 text-brand-600'
               : 'border-transparent text-gray-500 hover:text-gray-700'
           }`}
           onClick={() => setActiveTab('sessions')}
@@ -129,7 +129,7 @@ export default function ReportsPage() {
           type="button"
           className={`flex-1 py-3 text-xs sm:text-sm font-semibold border-b-2 flex items-center justify-center gap-1.5 transition-colors ${
             activeTab === 'audit'
-              ? 'border-blue-600 text-blue-600'
+              ? 'border-brand-600 text-brand-600'
               : 'border-transparent text-gray-500 hover:text-gray-700'
           }`}
           onClick={() => setActiveTab('audit')}
@@ -264,7 +264,7 @@ export default function ReportsPage() {
                         <span className="text-xs font-semibold text-gray-900">
                           {studentName} ({rollNo})
                         </span>
-                        <span className="text-[11px] text-gray-400">
+                        <span className="text-xs text-gray-400">
                           {new Date(log.changed_at).toLocaleString('en-IN', {
                             month: 'short',
                             day: 'numeric',
@@ -287,7 +287,7 @@ export default function ReportsPage() {
                       </div>
 
                       {ta?.subjects?.name && (
-                        <p className="text-[11px] text-gray-400">
+                        <p className="text-xs text-gray-400">
                           {ta.subjects.name} ({ta.classes?.name})
                         </p>
                       )}

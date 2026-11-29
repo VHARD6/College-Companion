@@ -225,7 +225,7 @@ export default function AddUserCard({
 
       {/* Student specific fields */}
       {form.role === 'student' && (
-        <div className="p-3 bg-blue-50/60 rounded-xl space-y-3">
+        <div className="p-3 bg-brand-50/60 rounded-xl space-y-3">
           <Input
             label="Roll Number"
             placeholder="e.g. CS2401"
@@ -330,16 +330,16 @@ export default function AddUserCard({
 
           {/* Allotted Subjects Preview in Add User Form */}
           {formAllottedSubjects && formAllottedSubjects.length > 0 && (
-            <div className="bg-white border border-blue-200 rounded-xl p-2.5 text-xs text-blue-900 shadow-2xs space-y-1.5">
-              <p className="font-semibold text-blue-950 flex items-center gap-1.5">
-                <BookOpen size={13} className="text-blue-600" />
+            <div className="bg-white border border-brand-200 rounded-xl p-2.5 text-xs text-brand-900 shadow-2xs space-y-1.5">
+              <p className="font-semibold text-brand-900 flex items-center gap-1.5">
+                <BookOpen size={13} className="text-brand-600" />
                 <span>Allotted Curriculum Pool ({formAllottedSubjects.length} subjects)</span>
               </p>
               <div className="flex flex-wrap gap-1">
                 {formAllottedSubjects.map(s => (
                   <span
                     key={s.id}
-                    className="inline-flex items-center px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-800 font-medium text-[11px]"
+                    className="inline-flex items-center px-2 py-0.5 rounded-md bg-brand-50 border border-brand-200 text-brand-800 font-medium text-xs"
                     title={`${s.name} (${s.code})`}
                   >
                     {s.code || s.name}

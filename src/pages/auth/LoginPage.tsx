@@ -271,7 +271,7 @@ export default function LoginPage() {
             onClick={() => handlePortalChange('student')}
             className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
               isStudent
-                ? 'bg-white text-blue-700 shadow-sm'
+                ? 'bg-white text-brand-700 shadow-sm'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -297,7 +297,7 @@ export default function LoginPage() {
           <div
             className={`p-3.5 rounded-2xl mb-3 transition-all ${
               isStudent
-                ? 'bg-gradient-to-tr from-blue-600 to-sky-500 text-white shadow-md shadow-blue-500/25'
+                ? 'bg-gradient-to-tr from-brand-600 to-sky-500 text-white shadow-md shadow-brand-500/25'
                 : 'bg-gradient-to-tr from-emerald-600 to-teal-500 text-white shadow-lg shadow-emerald-600/30'
             }`}
           >
@@ -312,9 +312,9 @@ export default function LoginPage() {
           </h1>
           <div className="mt-1 flex items-center gap-2">
             <span
-              className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide uppercase ${
+              className={`px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide uppercase ${
                 isStudent
-                  ? 'bg-blue-50 text-blue-700 border border-blue-200/80'
+                  ? 'bg-brand-50 text-brand-700 border border-brand-200/80'
                   : 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/30'
               }`}
             >
@@ -346,7 +346,7 @@ export default function LoginPage() {
             </div>
             <div className="p-3.5 bg-red-50/70 border border-red-200 rounded-xl text-xs text-red-800 text-left space-y-1.5 leading-relaxed">
               <p>{profileError}</p>
-              <p className="text-[11px] text-red-700">
+              <p className="text-xs text-red-700">
                 <strong>For Administrators:</strong> If infinite recursion occurred, please run migration <code className="bg-red-100 px-1 py-0.5 rounded">007_fix_rls_recursion_and_profile_verification.sql</code> in the Supabase SQL Editor.
               </p>
             </div>
@@ -387,7 +387,7 @@ export default function LoginPage() {
             </div>
             <div className="p-3.5 bg-amber-50/70 border border-amber-200 rounded-xl text-xs text-amber-800 text-left space-y-1.5 leading-relaxed">
               <p>Your authentication succeeded, but your user profile has not been initialized in the database yet.</p>
-              <p className="text-[11px] text-amber-700">
+              <p className="text-xs text-amber-700">
                 <strong>For Administrators:</strong> Please ensure migration <code className="bg-amber-100 px-1 py-0.5 rounded">007_fix_rls_recursion_and_profile_verification.sql</code> has been run in the Supabase SQL Editor.
               </p>
             </div>
@@ -438,7 +438,7 @@ export default function LoginPage() {
                   onClick={() => handleModeChange('signin')}
                   className={`flex-1 py-2 text-sm font-semibold text-center border-b-2 transition-all ${
                     mode === 'signin'
-                      ? 'border-blue-600 text-blue-600'
+                      ? 'border-brand-600 text-brand-600'
                       : 'border-transparent text-gray-400 hover:text-gray-600'
                   }`}
                 >
@@ -449,7 +449,7 @@ export default function LoginPage() {
                   onClick={() => handleModeChange('register')}
                   className={`flex-1 py-2 text-sm font-semibold text-center border-b-2 transition-all ${
                     mode === 'register'
-                      ? 'border-blue-600 text-blue-600'
+                      ? 'border-brand-600 text-brand-600'
                       : 'border-transparent text-gray-400 hover:text-gray-600'
                   }`}
                 >
@@ -494,7 +494,7 @@ export default function LoginPage() {
                     onClick={() => handlePortalChange(suggestedPortal)}
                     className={`w-full py-2.5 px-3 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 transition-all shadow-sm ${
                       suggestedPortal === 'student'
-                        ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-blue-500/20'
+                        ? 'bg-brand-600 hover:bg-brand-700 text-white shadow-brand-500/20'
                         : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/20'
                     }`}
                   >
@@ -519,7 +519,7 @@ export default function LoginPage() {
             {/* ─── VIEW 1: EMAIL VERIFICATION REQUIRED SCREEN ─── */}
             {mode === 'verify' && (
               <div className="text-center py-2 space-y-4">
-                <div className="w-14 h-14 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto">
+                <div className="w-14 h-14 bg-brand-50 text-brand-600 rounded-full flex items-center justify-center mx-auto">
                   <Mail size={28} />
                 </div>
                 <div>
@@ -613,7 +613,7 @@ export default function LoginPage() {
                   type="submit"
                   className={`w-full ${
                     isStudent
-                      ? 'bg-blue-600 hover:bg-blue-700'
+                      ? 'bg-brand-600 hover:bg-brand-700'
                       : 'bg-emerald-600 hover:bg-emerald-500'
                   }`}
                   size="lg"
@@ -707,16 +707,16 @@ export default function LoginPage() {
 
                 <Button
                   type="submit"
-                  className="w-full bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-600/20"
+                  className="w-full bg-brand-600 hover:bg-brand-700 shadow-md shadow-brand-600/20"
                   size="lg"
                   loading={submitting}
                 >
                   Create Student Account
                 </Button>
 
-                <p className="text-[11px] text-gray-500 text-center leading-relaxed">
+                <p className="text-xs text-gray-500 text-center leading-relaxed">
                   By registering, you acknowledge our{' '}
-                  <Link to="/privacy" className="text-blue-600 underline font-medium">
+                  <Link to="/privacy" className="text-brand-600 underline font-medium">
                     Institutional Data Protection Policy
                   </Link>{' '}
                   pursuant to the DPDP Act 2023.
@@ -727,7 +727,7 @@ export default function LoginPage() {
                   <button
                     type="button"
                     onClick={() => handleModeChange('signin')}
-                    className="text-blue-600 font-semibold hover:underline"
+                    className="text-brand-600 font-semibold hover:underline"
                   >
                     Sign In
                   </button>
@@ -791,7 +791,7 @@ export default function LoginPage() {
                       type="button"
                       onClick={() => handleModeChange('forgot')}
                       className={`text-xs hover:underline ${
-                        isStudent ? 'text-blue-600' : 'text-emerald-400'
+                        isStudent ? 'text-brand-600' : 'text-emerald-400'
                       }`}
                     >
                       Forgot password?
@@ -803,7 +803,7 @@ export default function LoginPage() {
                   type="submit"
                   className={`w-full ${
                     isStudent
-                      ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20'
+                      ? 'bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-600/20'
                       : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-700/30'
                   }`}
                   size="lg"
@@ -818,7 +818,7 @@ export default function LoginPage() {
                     <button
                       type="button"
                       onClick={() => handleModeChange('register')}
-                      className="text-blue-600 font-semibold hover:underline"
+                      className="text-brand-600 font-semibold hover:underline"
                     >
                       Create Student Account
                     </button>
@@ -843,7 +843,7 @@ export default function LoginPage() {
               <div className="mt-2.5">
                 <Link
                   to="/privacy"
-                  className={`text-[11px] underline transition-colors ${
+                  className={`text-xs underline transition-colors ${
                     isStudent
                       ? 'text-gray-400 hover:text-gray-600'
                       : 'text-slate-500 hover:text-slate-400'

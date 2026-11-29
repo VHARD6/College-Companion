@@ -232,7 +232,7 @@ export default function UserEnrollmentModal({
               { value: 'admin', label: 'Administrator' },
             ]}
           />
-          <p className="text-[11px] text-gray-500 mt-1">
+          <p className="text-xs text-gray-500 mt-1">
             Accounts cannot co-exist across multiple roles. Changing the role cleanly transitions the user and retires obsolete records.
           </p>
         </div>
@@ -256,8 +256,8 @@ export default function UserEnrollmentModal({
 
         {/* Student Specific Fields */}
         {selectedRole === 'student' && (
-          <div className="space-y-3 bg-blue-50/40 border border-blue-100 rounded-2xl p-3.5">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-blue-900 mb-1">
+          <div className="space-y-3 bg-brand-50/40 border border-brand-100 rounded-2xl p-3.5">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-brand-900 mb-1">
               <GraduationCap size={15} />
               <span>Student Enrollment Details</span>
             </div>
@@ -370,12 +370,12 @@ export default function UserEnrollmentModal({
                 (selectedClass.departments as any)?.name ??
                 departments?.find(d => d.id === selectedClass.department_id)?.name
               return (
-                <div className="bg-white border border-blue-200 rounded-xl p-3 text-xs text-blue-900 shadow-2xs space-y-2">
+                <div className="bg-white border border-brand-200 rounded-xl p-3 text-xs text-brand-900 shadow-2xs space-y-2">
                   <div>
                     <p className="font-semibold">{selectedClass.name} — Semester {selectedClass.semester}</p>
-                    <p className="text-blue-700 mt-0.5">Academic Branch: {deptName ?? 'Unassigned'}</p>
+                    <p className="text-brand-700 mt-0.5">Academic Branch: {deptName ?? 'Unassigned'}</p>
                     {batchId ? (
-                      <p className="text-blue-600 mt-0.5">
+                      <p className="text-brand-600 mt-0.5">
                         Batch: {editBatches?.find(b => String(b.id) === batchId)?.name}
                       </p>
                     ) : (
@@ -385,16 +385,16 @@ export default function UserEnrollmentModal({
 
                   {/* Dynamic Allotted Curriculum Preview */}
                   {allottedSubjects && allottedSubjects.length > 0 && (
-                    <div className="pt-2 border-t border-blue-100">
-                      <p className="font-semibold text-blue-950 flex items-center gap-1.5 mb-1.5">
-                        <BookOpen size={13} className="text-blue-600" />
+                    <div className="pt-2 border-t border-brand-100">
+                      <p className="font-semibold text-brand-900 flex items-center gap-1.5 mb-1.5">
+                        <BookOpen size={13} className="text-brand-600" />
                         <span>Allotted Curriculum Pool ({allottedSubjects.length} subjects)</span>
                       </p>
                       <div className="flex flex-wrap gap-1">
                         {allottedSubjects.map(s => (
                           <span
                             key={s.id}
-                            className="inline-flex items-center px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-800 font-medium text-[11px]"
+                            className="inline-flex items-center px-2 py-0.5 rounded-md bg-brand-50 border border-brand-200 text-brand-800 font-medium text-xs"
                             title={`${s.name} (${s.code})`}
                           >
                             {s.code || s.name}
@@ -440,7 +440,7 @@ export default function UserEnrollmentModal({
             <p className="text-purple-800">
               Administrators possess elevated authority to manage college academic structures, subjects, users, timetable schedules, and attendance policy settings.
             </p>
-            <p className="text-[11px] text-purple-600">
+            <p className="text-xs text-purple-600">
               Administrator accounts do not require student enrollment or professor department assignments.
             </p>
           </div>

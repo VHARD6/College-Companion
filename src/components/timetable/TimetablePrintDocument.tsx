@@ -137,12 +137,12 @@ export default function TimetablePrintDocument({
                     const label = fullBreak?.common_break_label || period.break_label || 'RECESS'
                     return (
                       <tr key={period.id} className="bg-gray-100 font-bold text-center border border-black">
-                        <td className="border border-black p-1 text-[11px]">
+                        <td className="border border-black p-1 text-xs">
                           {period.start_time} - {period.end_time}
                         </td>
                         <td
                           colSpan={columns.length}
-                          className="border border-black p-1 text-[11px] tracking-widest uppercase bg-gray-200"
+                          className="border border-black p-1 text-xs tracking-widest uppercase bg-gray-200"
                         >
                           * * * {label} * * *
                         </td>
@@ -152,9 +152,9 @@ export default function TimetablePrintDocument({
 
                   return (
                     <tr key={period.id} className="border border-black">
-                      <td className="border border-black p-1.5 text-center font-semibold text-[11px] bg-gray-50">
+                      <td className="border border-black p-1.5 text-center font-semibold text-xs bg-gray-50">
                         <div>{period.start_time} - {period.end_time}</div>
-                        <div className="text-[10px] text-gray-500 font-normal">Period {period.period_order}</div>
+                        <div className="text-xs text-gray-500 font-normal">Period {period.period_order}</div>
                       </td>
 
                       {columns.map(col => {
@@ -193,8 +193,8 @@ export default function TimetablePrintDocument({
                             className="border border-black p-2 align-middle text-center bg-white"
                           >
                             {entry.entry_type === 'practical' ? (
-                              <div className="space-y-1 text-left text-[11px]">
-                                <div className="font-bold text-[10px] text-gray-600 uppercase border-b border-gray-200 pb-0.5 mb-1">
+                              <div className="space-y-1 text-left text-xs">
+                                <div className="font-bold text-xs text-gray-600 uppercase border-b border-gray-200 pb-0.5 mb-1">
                                   PRACTICAL LAB BLOCK ({rowSpan} Hrs)
                                 </div>
                                 {entry.subentries.map((sub, sIdx) => {
@@ -224,7 +224,7 @@ export default function TimetablePrintDocument({
                                     <div className="font-bold text-xs">
                                       {sSubject?.name || 'Subject'}
                                     </div>
-                                    <div className="text-[11px] text-gray-800 mt-0.5">
+                                    <div className="text-xs text-gray-800 mt-0.5">
                                       {abbr ? <span className="font-bold">{abbr} </span> : null}
                                       {sub.room ? <span>({sub.room})</span> : null}
                                     </div>
@@ -248,10 +248,10 @@ export default function TimetablePrintDocument({
       <div className="grid grid-cols-2 gap-4 border-t-2 border-black pt-4 text-xs">
         {/* Faculty Legend */}
         <div>
-          <h4 className="font-bold uppercase tracking-wider mb-1 text-[11px] border-b border-black pb-0.5">
+          <h4 className="font-bold uppercase tracking-wider mb-1 text-xs border-b border-black pb-0.5">
             Faculty Legend
           </h4>
-          <table className="w-full border border-gray-300 text-[11px]">
+          <table className="w-full border border-gray-300 text-xs">
             <thead>
               <tr className="bg-gray-100 text-left font-bold border-b border-gray-300">
                 <th className="p-1 border-r border-gray-300 w-16">CODE</th>
@@ -279,10 +279,10 @@ export default function TimetablePrintDocument({
 
         {/* Subjects Legend */}
         <div>
-          <h4 className="font-bold uppercase tracking-wider mb-1 text-[11px] border-b border-black pb-0.5">
+          <h4 className="font-bold uppercase tracking-wider mb-1 text-xs border-b border-black pb-0.5">
             Subject Legend
           </h4>
-          <table className="w-full border border-gray-300 text-[11px]">
+          <table className="w-full border border-gray-300 text-xs">
             <thead>
               <tr className="bg-gray-100 text-left font-bold border-b border-gray-300">
                 <th className="p-1 border-r border-gray-300 w-20">CODE</th>
@@ -313,22 +313,22 @@ export default function TimetablePrintDocument({
       <div className="mt-8 pt-4 border-t border-gray-300 flex items-end justify-between text-center text-xs">
         <div>
           <div className="font-bold text-gray-800">Timetable Coordinator</div>
-          <div className="text-[10px] text-gray-500 mt-6">Signature & Date</div>
+          <div className="text-xs text-gray-500 mt-6">Signature & Date</div>
         </div>
 
         <div>
           <div className="font-bold text-gray-800">Academic Dean</div>
-          <div className="text-[10px] text-gray-500 mt-6">Signature & Date</div>
+          <div className="text-xs text-gray-500 mt-6">Signature & Date</div>
         </div>
 
         <div>
           <div className="font-bold text-gray-800">Head of Department (HOD)</div>
-          <div className="text-[10px] text-gray-500 mt-6">Signature & Date</div>
+          <div className="text-xs text-gray-500 mt-6">Signature & Date</div>
         </div>
 
         <div>
           <div className="font-bold text-gray-800">Principal</div>
-          <div className="text-[10px] text-gray-500 mt-6">Seal & Approval</div>
+          <div className="text-xs text-gray-500 mt-6">Seal & Approval</div>
         </div>
       </div>
     </div>

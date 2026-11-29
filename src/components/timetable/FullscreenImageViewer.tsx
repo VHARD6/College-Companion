@@ -292,7 +292,7 @@ export default function FullscreenImageViewer({
       <div className="relative z-20 flex items-center justify-between px-3 py-2.5 bg-black/80 border-b border-gray-800 text-white backdrop-blur-xs">
         <div className="min-w-0 pr-2">
           <h2 className="text-xs font-bold text-gray-100 truncate">{title}</h2>
-          {dateLabel && <p className="text-[11px] text-gray-400 truncate">{dateLabel}</p>}
+          {dateLabel && <p className="text-xs text-gray-400 truncate">{dateLabel}</p>}
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
@@ -301,7 +301,7 @@ export default function FullscreenImageViewer({
               type="button"
               onClick={onDownload}
               disabled={isDownloading}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 px-2.5 py-1.5 rounded-lg transition-colors active:scale-95"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 disabled:opacity-50 px-2.5 py-1.5 rounded-lg transition-colors active:scale-95"
               title="Download Timetable"
             >
               {isDownloading ? (
@@ -396,7 +396,7 @@ export default function FullscreenImageViewer({
             type="button"
             onClick={handleReset}
             disabled={zoom <= 1.01 && pan.x === 0 && pan.y === 0}
-            className="ml-1 inline-flex items-center gap-1 text-[11px] font-medium px-2 py-1 rounded-lg bg-gray-800/80 hover:bg-gray-700 disabled:opacity-40 text-gray-300 transition-colors"
+            className="ml-1 inline-flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-lg bg-gray-800/80 hover:bg-gray-700 disabled:opacity-40 text-gray-300 transition-colors"
             title="Reset view"
           >
             <RotateCcw size={12} />
@@ -404,7 +404,7 @@ export default function FullscreenImageViewer({
           </button>
         </div>
 
-        <span className="text-[10px] text-gray-400 hidden sm:inline">
+        <span className="text-xs text-gray-400 hidden sm:inline">
           Pinch to zoom · Drag to pan · Double-tap to zoom
         </span>
       </div>

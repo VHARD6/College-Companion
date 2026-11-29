@@ -39,7 +39,7 @@ export default function WhatIfSimulatorCard({
     <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-blue-50 text-blue-600">
+          <div className="p-2 rounded-xl bg-brand-50 text-brand-600">
             <Calculator size={16} />
           </div>
           <div>
@@ -54,7 +54,7 @@ export default function WhatIfSimulatorCard({
               setAddAttend(0)
               setAddSkip(0)
             }}
-            className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-800 px-2 py-1 rounded-lg hover:bg-blue-50 transition-colors"
+            className="inline-flex items-center gap-1 text-xs font-medium text-brand-600 hover:text-brand-800 px-2 py-1 rounded-lg hover:bg-brand-50 transition-colors"
           >
             <RotateCcw size={12} />
             Reset

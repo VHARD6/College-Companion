@@ -49,7 +49,7 @@ import { dispatchHardwareBack } from './lib/backButtonHandler'
 function PageFallback() {
   return (
     <div className="flex min-h-[50vh] items-center justify-center p-6">
-      <div className="animate-spin rounded-full h-8 w-8 border-4 border-blue-600 border-t-transparent" />
+      <div className="animate-spin rounded-full h-8 w-8 border-4 border-brand-600 border-t-transparent" />
     </div>
   )
 }

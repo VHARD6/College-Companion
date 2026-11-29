@@ -45,13 +45,13 @@ export default function OfficialTimetableDocument({
           <div className="text-sm sm:text-base md:text-lg lg:text-xl font-bold uppercase text-black mt-0.5 leading-tight">
             MUKUNDDAS LOHIA COLLEGE OF ENGINEERING, PUNE
           </div>
-          <div className="text-[10px] sm:text-xs md:text-sm text-black mt-1 leading-snug">
+          <div className="text-xs sm:text-xs md:text-sm text-black mt-1 leading-snug">
             (Approved by AICTE, Recognized by Govt. of Maharashtra and
           </div>
-          <div className="text-[10px] sm:text-xs md:text-sm text-black leading-snug">
+          <div className="text-xs sm:text-xs md:text-sm text-black leading-snug">
             Affiliated to Dr. Babasaheb Ambedkar Technological University
           </div>
-          <div className="text-[10px] sm:text-xs md:text-sm text-black leading-snug">
+          <div className="text-xs sm:text-xs md:text-sm text-black leading-snug">
             (DBATU), Lonere)
           </div>
         </div>
@@ -142,7 +142,7 @@ export default function OfficialTimetableDocument({
                       style={{ backgroundColor: formatted.bgColor }}
                       className={`border border-black p-1 md:p-2 text-center align-middle ${
                         interactive
-                          ? 'cursor-pointer hover:ring-2 hover:ring-blue-500 hover:ring-inset'
+                          ? 'cursor-pointer hover:ring-2 hover:ring-brand-500 hover:ring-inset'
                           : ''
                       }`}
                       title={
@@ -154,7 +154,7 @@ export default function OfficialTimetableDocument({
                       {formatted.isDash ? (
                         <span className="font-bold text-gray-900 text-sm md:text-base">-</span>
                       ) : formatted.isBatchSplit ? (
-                        <div className="text-center font-bold text-[10px] sm:text-xs md:text-sm leading-tight px-0.5">
+                        <div className="text-center font-bold text-xs sm:text-xs md:text-sm leading-tight px-0.5">
                           {formatted.lines.map((line, lIdx) => (
                             <div key={lIdx} className="truncate" title={line}>
                               {line}

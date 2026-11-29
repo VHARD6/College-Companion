@@ -813,7 +813,7 @@ export default function MarkAttendancePage() {
                   toast.dismiss(t.id)
                   handleAuthExpiredSignIn()
                 }}
-                className="px-2.5 py-1 bg-blue-600 text-white text-xs font-bold rounded-lg shrink-0 hover:bg-blue-700 transition-colors"
+                className="px-2.5 py-1 bg-brand-600 text-white text-xs font-bold rounded-lg shrink-0 hover:bg-brand-700 transition-colors"
               >
                 Sign In
               </button>
@@ -857,7 +857,7 @@ export default function MarkAttendancePage() {
         />
 
         <div className="p-4 max-w-lg mx-auto w-full space-y-4">
-          <div className="bg-gradient-to-r from-indigo-600 to-blue-600 rounded-2xl p-4 text-white shadow-xs">
+          <div className="bg-gradient-to-r from-indigo-600 to-brand-600 rounded-2xl p-4 text-white shadow-xs">
             <h2 className="text-lg font-bold">Mark Attendance</h2>
             <p className="text-xs opacity-90 mt-1">
               Select an authorized teaching assignment to start the 3-step attendance process.
@@ -916,7 +916,7 @@ export default function MarkAttendancePage() {
                 <div className="pt-2">
                   <Link
                     to="/admin/assignments"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-medium hover:bg-blue-700 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-medium hover:bg-brand-700 transition-colors"
                   >
                     Configure Teaching Assignments
                   </Link>
@@ -939,7 +939,7 @@ export default function MarkAttendancePage() {
                     key={a.id}
                     onClick={() => handleSelectAssignment(a.id)}
                     className={`hover:shadow-md transition-all cursor-pointer ${
-                      isSelected ? 'border-blue-500 ring-2 ring-blue-100 bg-blue-50/20' : 'border-gray-200'
+                      isSelected ? 'border-brand-500 ring-2 ring-brand-100 bg-brand-50/20' : 'border-gray-200'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-3">
@@ -957,7 +957,7 @@ export default function MarkAttendancePage() {
                             {cl?.name} (Sem {cl?.semester})
                           </span>
                           <span className={`px-2 py-0.5 rounded-md font-medium ${
-                            bt ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'
+                            bt ? 'bg-purple-100 text-purple-700' : 'bg-brand-100 text-brand-700'
                           }`}>
                             {bt ? `Batch: ${bt.name}` : 'Theory (All Batches)'}
                           </span>
@@ -1014,14 +1014,14 @@ export default function MarkAttendancePage() {
             onClick={() => setCurrentStep(1)}
             className={`flex items-center gap-1.5 text-xs transition-colors ${
               currentStep === 1
-                ? 'text-blue-600 font-bold'
+                ? 'text-brand-600 font-bold'
                 : 'text-gray-500 hover:text-gray-800 font-medium'
             }`}
           >
             <span
-              className={`w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold ${
+              className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
                 currentStep === 1
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-brand-600 text-white'
                   : currentStep > 1
                   ? 'bg-green-600 text-white'
                   : 'bg-gray-200 text-gray-700'
@@ -1042,14 +1042,14 @@ export default function MarkAttendancePage() {
             disabled={hasError || isLoading || !students || students.length === 0}
             className={`flex items-center gap-1.5 text-xs transition-colors disabled:opacity-50 ${
               currentStep === 2
-                ? 'text-blue-600 font-bold'
+                ? 'text-brand-600 font-bold'
                 : 'text-gray-500 hover:text-gray-800 font-medium'
             }`}
           >
             <span
-              className={`w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold ${
+              className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
                 currentStep === 2
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-brand-600 text-white'
                   : currentStep > 2
                   ? 'bg-green-600 text-white'
                   : 'bg-gray-200 text-gray-700'
@@ -1070,14 +1070,14 @@ export default function MarkAttendancePage() {
             disabled={hasError || isLoading || !students || students.length === 0}
             className={`flex items-center gap-1.5 text-xs transition-colors disabled:opacity-50 ${
               currentStep === 3
-                ? 'text-blue-600 font-bold'
+                ? 'text-brand-600 font-bold'
                 : 'text-gray-500 hover:text-gray-800 font-medium'
             }`}
           >
             <span
-              className={`w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold ${
+              className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
                 currentStep === 3
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-brand-600 text-white'
                   : 'bg-gray-200 text-gray-700'
               }`}
             >
@@ -1092,15 +1092,15 @@ export default function MarkAttendancePage() {
         <div className="bg-gray-50/90 border-t border-gray-100 px-4 py-2">
           <div className="max-w-lg mx-auto flex items-center justify-between gap-2">
             <div className="flex-1 bg-white border border-gray-200 rounded-xl py-1 px-2 text-center shadow-2xs">
-              <span className="text-[11px] text-gray-500 font-medium">Total: </span>
+              <span className="text-xs text-gray-500 font-medium">Total: </span>
               <span className="text-xs font-bold text-gray-800">{hasError || isLoading ? '--' : totalCount}</span>
             </div>
             <div className="flex-1 bg-green-50 border border-green-200 rounded-xl py-1 px-2 text-center shadow-2xs">
-              <span className="text-[11px] text-green-700 font-medium">Present: </span>
+              <span className="text-xs text-green-700 font-medium">Present: </span>
               <span className="text-xs font-bold text-green-800">{hasError || isLoading ? '--' : presentCount}</span>
             </div>
             <div className="flex-1 bg-red-50 border border-red-200 rounded-xl py-1 px-2 text-center shadow-2xs">
-              <span className="text-[11px] text-red-700 font-medium">Absent: </span>
+              <span className="text-xs text-red-700 font-medium">Absent: </span>
               <span className="text-xs font-bold text-red-800">{hasError || isLoading ? '--' : absentCount}</span>
             </div>
           </div>
@@ -1236,7 +1236,7 @@ export default function MarkAttendancePage() {
                         setIsSelectingAssignment(true)
                       }
                     }}
-                    className="text-xs text-blue-600 hover:text-blue-800 flex items-center gap-1 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-full font-medium shrink-0 transition-colors"
+                    className="text-xs text-brand-600 hover:text-brand-800 flex items-center gap-1 bg-brand-50 hover:bg-brand-100 px-2.5 py-1 rounded-full font-medium shrink-0 transition-colors"
                   >
                     <ArrowLeftRight size={11} />
                     <span>Switch</span>
@@ -1275,7 +1275,7 @@ export default function MarkAttendancePage() {
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Session Type</label>
                     <select
-                      className="block w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                      className="block w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
                       value={sessionType}
                       onChange={e => setUserSessionType(e.target.value as SessionType)}
                     >
@@ -1289,8 +1289,8 @@ export default function MarkAttendancePage() {
             </div>
 
             {/* Instruction Callout */}
-            <div className="bg-blue-50/70 border border-blue-200 rounded-xl px-3.5 py-2 text-xs text-blue-900 flex items-center gap-2">
-              <span className="font-semibold text-blue-700 shrink-0">Default:</span>
+            <div className="bg-brand-50/70 border border-brand-200 rounded-xl px-3.5 py-2 text-xs text-brand-900 flex items-center gap-2">
+              <span className="font-semibold text-brand-700 shrink-0">Default:</span>
               <span>All students start as <strong>Present [ P ]</strong>. Tap any student to mark them <strong>Absent [ A ]</strong>.</span>
             </div>
 
@@ -1300,7 +1300,7 @@ export default function MarkAttendancePage() {
                 <div className="relative">
                   <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input
-                    className="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
                     placeholder="Search student name or roll number..."
                     value={search}
                     onChange={e => setSearch(e.target.value)}
@@ -1497,7 +1497,7 @@ export default function MarkAttendancePage() {
                     Batch: {batch.name}
                   </span>
                 )}
-                <span className="bg-blue-100 text-blue-700 px-2 py-0.5 rounded-md font-medium capitalize">
+                <span className="bg-brand-100 text-brand-700 px-2 py-0.5 rounded-md font-medium capitalize">
                   {sessionType}
                 </span>
                 <span className="bg-gray-100 px-2 py-0.5 rounded-md font-medium flex items-center gap-1">
@@ -1519,7 +1519,7 @@ export default function MarkAttendancePage() {
                 <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
                   Complete Roster ({totalCount})
                 </h4>
-                <span className="text-[11px] text-gray-400">
+                <span className="text-xs text-gray-400">
                   Tap P/A to correct any mistake
                 </span>
               </div>
@@ -1689,14 +1689,14 @@ export default function MarkAttendancePage() {
               Confirm Attendance Submission
             </h3>
 
-            <div className="bg-blue-50/70 border border-blue-100 rounded-xl p-3 text-xs text-blue-950 space-y-1.5">
-              <p className="font-semibold text-sm text-blue-900">
+            <div className="bg-brand-50/70 border border-brand-100 rounded-xl p-3 text-xs text-brand-900 space-y-1.5">
+              <p className="font-semibold text-sm text-brand-900">
                 {subject?.name}
               </p>
               <p className="text-gray-600">
                 {cls?.name}{batch ? ` (Batch: ${batch.name})` : ''} · {formatDate(sessionDate)} ({sessionType})
               </p>
-              <div className="pt-2 border-t border-blue-200/50 flex justify-between font-bold text-xs">
+              <div className="pt-2 border-t border-brand-200/50 flex justify-between font-bold text-xs">
                 <span className="text-gray-700">Total: {totalCount}</span>
                 <span className="text-green-700">Present: {presentCount}</span>
                 <span className="text-red-700">Absent: {absentCount}</span>

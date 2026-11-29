@@ -200,7 +200,7 @@ export default function TeachingAssignmentsPage() {
             <p className="font-semibold text-amber-900">No professors assigned to departments yet</p>
             <p>
               Before assigning subjects, make sure professors are assigned to a department in the{' '}
-              <a href="/admin/users" className="underline font-medium text-blue-700">User Management</a>{' '}
+              <a href="/admin/users" className="underline font-medium text-brand-700">User Management</a>{' '}
               page.
             </p>
           </div>
@@ -310,7 +310,7 @@ export default function TeachingAssignmentsPage() {
                       <p className="text-xs text-gray-500">
                         Class: {cls?.name} (Sem {cls?.semester}) {batch ? `· ${batch.name}` : '· Full Class'}
                       </p>
-                      <p className="text-xs text-blue-600 font-medium mt-0.5">Prof. {prof}</p>
+                      <p className="text-xs text-brand-600 font-medium mt-0.5">Prof. {prof}</p>
                     </div>
 
                     <button

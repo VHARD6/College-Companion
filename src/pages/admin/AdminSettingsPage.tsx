@@ -98,7 +98,7 @@ export default function AdminSettingsPage() {
         {/* Data Protection & Compliance Governance */}
         <Card>
           <div className="flex items-center gap-2 mb-2">
-            <Shield className="text-blue-600" size={18} />
+            <Shield className="text-brand-600" size={18} />
             <h2 className="font-semibold text-gray-900 text-sm">Data Protection &amp; Privacy Governance</h2>
           </div>
           <p className="text-xs text-gray-500 mb-3 leading-relaxed">
@@ -106,7 +106,7 @@ export default function AdminSettingsPage() {
           </p>
           <Link
             to="/privacy"
-            className="inline-flex items-center justify-between w-full p-2.5 rounded-xl border border-blue-100 bg-blue-50/60 hover:bg-blue-50 text-xs font-medium text-blue-700 transition-colors"
+            className="inline-flex items-center justify-between w-full p-2.5 rounded-xl border border-brand-100 bg-brand-50/60 hover:bg-brand-50 text-xs font-medium text-brand-700 transition-colors"
           >
             <span>View Institutional Privacy Notice &amp; DPO Details</span>
             <ExternalLink size={14} />
@@ -139,21 +139,21 @@ function StructureSummary() {
     <Card onClick={() => navigate('/admin/structure')} className="hover:shadow-md cursor-pointer transition-shadow">
       <div className="flex items-center justify-between mb-3">
         <h2 className="font-semibold text-gray-900">Academic Structure Summary</h2>
-        <span className="text-xs text-blue-600 font-medium hover:underline inline-flex items-center gap-1">
+        <span className="text-xs text-brand-600 font-medium hover:underline inline-flex items-center gap-1">
           Manage <ExternalLink size={12} />
         </span>
       </div>
       <div className="grid grid-cols-3 gap-4 text-center">
         <div>
-          <p className="text-2xl font-bold text-blue-600">{data?.departments ?? '--'}</p>
+          <p className="text-2xl font-bold text-brand-600">{data?.departments ?? '--'}</p>
           <p className="text-xs text-gray-500">Departments</p>
         </div>
         <div>
-          <p className="text-2xl font-bold text-blue-600">{data?.classes ?? '--'}</p>
+          <p className="text-2xl font-bold text-brand-600">{data?.classes ?? '--'}</p>
           <p className="text-xs text-gray-500">Classes</p>
         </div>
         <div>
-          <p className="text-2xl font-bold text-blue-600">{data?.subjects ?? '--'}</p>
+          <p className="text-2xl font-bold text-brand-600">{data?.subjects ?? '--'}</p>
           <p className="text-xs text-gray-500">Subjects</p>
         </div>
       </div>

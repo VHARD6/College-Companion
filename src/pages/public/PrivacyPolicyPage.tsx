@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
             <ArrowLeft size={20} />
           </button>
           <div className="flex items-center gap-2">
-            <Shield className="text-blue-600 shrink-0" size={20} />
+            <Shield className="text-brand-600 shrink-0" size={20} />
             <h1 className="text-base font-bold text-gray-900">Data Protection &amp; Privacy Notice</h1>
           </div>
         </div>
@@ -31,13 +31,13 @@ export default function PrivacyPolicyPage() {
       {/* Main Content */}
       <main className="max-w-3xl mx-auto p-4 sm:p-6 space-y-6 pb-24">
         {/* Compliance Badge Card */}
-        <div className="bg-gradient-to-r from-blue-700 to-indigo-700 text-white rounded-2xl p-5 shadow-sm space-y-2">
+        <div className="bg-gradient-to-r from-brand-700 to-indigo-700 text-white rounded-2xl p-5 shadow-sm space-y-2">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 text-white">
             <Shield size={14} />
             <span>DPDP Act 2023 &amp; FERPA Aligned</span>
           </div>
           <h2 className="text-xl font-bold">Institutional Data Protection Policy</h2>
-          <p className="text-xs sm:text-sm text-blue-100 leading-relaxed">
+          <p className="text-xs sm:text-sm text-brand-100 leading-relaxed">
             College Companion is deployed as an institutional attendance and academic timetable management platform.
             This notice details our lawful processing of student and faculty data pursuant to the Indian Digital Personal
             Data Protection (DPDP) Act, 2023 and FERPA-aligned educational record privacy standards.
@@ -46,7 +46,7 @@ export default function PrivacyPolicyPage() {
 
         {/* Section 1: Data Fiduciary & Processor Roles */}
         <section className="bg-white rounded-2xl border border-gray-200 p-5 shadow-2xs space-y-3">
-          <div className="flex items-center gap-2.5 text-blue-600 font-semibold text-sm">
+          <div className="flex items-center gap-2.5 text-brand-600 font-semibold text-sm">
             <Building size={18} />
             <h3>1. Institutional Governance &amp; Fiduciary Roles</h3>
           </div>
@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
 
         {/* Section 2: Data Collected */}
         <section className="bg-white rounded-2xl border border-gray-200 p-5 shadow-2xs space-y-3">
-          <div className="flex items-center gap-2.5 text-blue-600 font-semibold text-sm">
+          <div className="flex items-center gap-2.5 text-brand-600 font-semibold text-sm">
             <FileText size={18} />
             <h3>2. Categories of Personal Data Collected</h3>
           </div>
@@ -88,7 +88,7 @@ export default function PrivacyPolicyPage() {
 
         {/* Section 3: Lawful Purpose */}
         <section className="bg-white rounded-2xl border border-gray-200 p-5 shadow-2xs space-y-3">
-          <div className="flex items-center gap-2.5 text-blue-600 font-semibold text-sm">
+          <div className="flex items-center gap-2.5 text-brand-600 font-semibold text-sm">
             <Lock size={18} />
             <h3>3. Lawful Academic Purpose of Processing</h3>
           </div>
@@ -118,7 +118,7 @@ export default function PrivacyPolicyPage() {
 
         {/* Section 5: Access Control & Security Boundaries */}
         <section className="bg-white rounded-2xl border border-gray-200 p-5 shadow-2xs space-y-3">
-          <div className="flex items-center gap-2.5 text-blue-600 font-semibold text-sm">
+          <div className="flex items-center gap-2.5 text-brand-600 font-semibold text-sm">
             <Shield size={18} />
             <h3>5. Scoped Access &amp; Forensic Immutability</h3>
           </div>

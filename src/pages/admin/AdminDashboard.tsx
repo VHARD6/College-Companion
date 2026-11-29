@@ -35,7 +35,7 @@ export default function AdminDashboard() {
   })
 
   const statCards = [
-    { label: 'Students', value: stats?.students, icon: <GraduationCap size={20} className="text-blue-600" />, bg: 'bg-blue-50' },
+    { label: 'Students', value: stats?.students, icon: <GraduationCap size={20} className="text-brand-600" />, bg: 'bg-brand-50' },
     { label: 'Professors', value: stats?.professors, icon: <Users size={20} className="text-indigo-600" />, bg: 'bg-indigo-50' },
     { label: 'Classes', value: stats?.classes, icon: <BookOpen size={20} className="text-green-600" />, bg: 'bg-green-50' },
     { label: 'Sessions', value: stats?.sessions, icon: <BarChart2 size={20} className="text-amber-600" />, bg: 'bg-amber-50' },

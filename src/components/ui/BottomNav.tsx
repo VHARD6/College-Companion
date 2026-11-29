@@ -48,11 +48,11 @@ export default function BottomNav({ role }: { role: Role }) {
           end={item.to.split('/').length <= 2}  // only exact match on root paths
           className={({ isActive }) =>
             `flex-1 flex flex-col items-center justify-center py-2 px-1 text-center text-xs gap-0.5 transition-colors
-             ${isActive ? 'text-blue-600 font-semibold' : 'text-gray-500 hover:text-gray-700'}`
+             ${isActive ? 'text-brand-600 font-semibold' : 'text-gray-500 hover:text-gray-700'}`
           }
         >
           {item.icon}
-          <span className="text-[11px] sm:text-xs truncate max-w-full leading-tight">{item.label}</span>
+          <span className="text-xs sm:text-xs truncate max-w-full leading-tight">{item.label}</span>
         </NavLink>
       ))}
     </nav>

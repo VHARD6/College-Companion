@@ -175,7 +175,7 @@ function AssignmentReport({ assignment }: { assignment: any }) {
           <button
             type="button"
             onClick={() => refetch()}
-            className="text-xs text-blue-600 font-medium hover:underline inline-flex items-center gap-1"
+            className="text-xs text-brand-600 font-medium hover:underline inline-flex items-center gap-1"
           >
             <RefreshCw size={12} /> Retry
           </button>
