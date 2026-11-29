@@ -147,3 +147,77 @@ export function computeSubjectAttendanceSummaries(
 
   return summaries
 }
+
+export interface StreakResult {
+  currentStreak: number
+  longestStreak: number
+}
+
+/**
+ * Computes current and longest consecutive 'present' streaks from a
+ * newest-first list of session statuses.
+ */
+export function calcAttendanceStreak(statusesNewestFirst: ReadonlyArray<string>): StreakResult {
+  if (!Array.isArray(statusesNewestFirst) || statusesNewestFirst.length === 0) {
+    return { currentStreak: 0, longestStreak: 0 }
+  }
+
+  let currentStreak = 0
+  let countingCurrent = true
+  let running = 0
+  let longestStreak = 0
+
+  for (const status of statusesNewestFirst) {
+    if (status === 'present') {
+      if (countingCurrent) currentStreak++
+      running++
+      if (running > longestStreak) longestStreak = running
+    } else {
+      countingCurrent = false
+      running = 0
+    }
+  }
+
+  return { currentStreak, longestStreak }
+}
+
+export interface WhatIfSummary {
+  projectedAttended: number
+  projectedHeld: number
+  projectedPercent: number | null
+  status: 'safe' | 'warning' | 'danger' | 'unknown'
+  skippableAfter: number
+  neededAfter: number
+}
+
+/**
+ * Simulates attendance metrics after attending `addAttend` and missing `addSkip` upcoming classes.
+ */
+export function calcWhatIfSummary(
+  attended: number,
+  held: number,
+  addAttend: number,
+  addSkip: number,
+  threshold: number
+): WhatIfSummary {
+  const safeAttend = Number.isFinite(addAttend) && addAttend > 0 ? Math.floor(addAttend) : 0
+  const safeSkip = Number.isFinite(addSkip) && addSkip > 0 ? Math.floor(addSkip) : 0
+  const additionalHeld = safeAttend + safeSkip
+
+  const projectedAttended = (Number.isFinite(attended) && attended >= 0 ? attended : 0) + safeAttend
+  const projectedHeld = (Number.isFinite(held) && held >= 0 ? held : 0) + additionalHeld
+  const projectedPercent = calcWhatIf(attended, held, additionalHeld, safeAttend)
+  const status = classifyStatus(projectedPercent, threshold)
+  const skippableAfter = calcSkippable(projectedAttended, projectedHeld, threshold)
+  const neededAfter = calcNeeded(projectedAttended, projectedHeld, threshold)
+
+  return {
+    projectedAttended,
+    projectedHeld,
+    projectedPercent,
+    status,
+    skippableAfter,
+    neededAfter,
+  }
+}
+
