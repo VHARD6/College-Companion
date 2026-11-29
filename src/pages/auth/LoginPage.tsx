@@ -573,7 +573,7 @@ export default function LoginPage() {
                       type="email"
                       value={email}
                       onChange={e => setEmail(e.target.value)}
-                      placeholder={isStudent ? 'student@gmail.com' : 'faculty@college.edu'}
+                      placeholder={isStudent ? 'student@gmail.com' : 'faculty@gmail.com'}
                       required
                       autoComplete="email"
                       className="w-full bg-[#fafbf9] border border-[#e2e7de] focus:border-[#16331c] focus:bg-white focus:ring-2 focus:ring-[#8de459]/30 rounded-2xl pl-11 pr-4 py-3 text-sm text-[#142417] placeholder-[#9aa596] outline-none transition-all shadow-2xs"
@@ -780,7 +780,7 @@ export default function LoginPage() {
                       type="email"
                       value={email}
                       onChange={e => setEmail(e.target.value)}
-                      placeholder={isStudent ? 'student@gmail.com' : 'faculty@college.edu'}
+                      placeholder={isStudent ? 'student@gmail.com' : 'faculty@gmail.com'}
                       required
                       autoComplete="email"
                       className="w-full bg-[#fafbf9] border border-[#e2e7de] focus:border-[#16331c] focus:bg-white focus:ring-2 focus:ring-[#8de459]/30 rounded-2xl pl-11 pr-4 py-3 text-sm text-[#142417] placeholder-[#9aa596] outline-none transition-all shadow-2xs"
@@ -841,48 +841,27 @@ export default function LoginPage() {
                   )}
                 </button>
 
-                {/* Pinterest Reference Divider */}
-                <div className="relative my-4 flex items-center justify-center">
-                  <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-[#e8ece4]" />
-                  </div>
-                  <span className="relative px-3 bg-white text-xs text-[#8c9788] uppercase tracking-wider">
-                    or
-                  </span>
-                </div>
-
-                {/* Secondary Pill Button */}
-                {isStudent ? (
+                {/* Faculty Alternative Switcher */}
+                {!isStudent && (
                   <>
+                    <div className="relative my-4 flex items-center justify-center">
+                      <div className="absolute inset-0 flex items-center">
+                        <div className="w-full border-t border-[#e8ece4]" />
+                      </div>
+                      <span className="relative px-3 bg-white text-xs text-[#8c9788] uppercase tracking-wider">
+                        or
+                      </span>
+                    </div>
+
                     <button
                       type="button"
-                      onClick={() => handleModeChange('register')}
-                      className="w-full py-3 px-6 rounded-full bg-[#8de459] hover:bg-[#82d64f] active:bg-[#77c945] text-[#142816] font-semibold text-xs sm:text-sm shadow-xs transition-all duration-200 active:scale-[0.99] flex items-center justify-center gap-2"
+                      onClick={() => handlePortalChange('student')}
+                      className="w-full py-3 px-6 rounded-full bg-[#edf2e9] hover:bg-[#e4ebd0] active:bg-[#dbe3c6] text-[#16331c] font-semibold text-xs sm:text-sm transition-all duration-200 active:scale-[0.99] flex items-center justify-center gap-2"
                     >
-                      <UserPlus size={16} />
-                      <span>Create Student Account</span>
+                      <GraduationCap size={16} className="text-[#16331c]" />
+                      <span>Enrolled student? Switch to Student Portal</span>
                     </button>
-
-                    <p className="text-center text-xs text-[#6e7b6b] pt-1">
-                      Need an account?{' '}
-                      <button
-                        type="button"
-                        onClick={() => handleModeChange('register')}
-                        className="text-[#16331c] font-bold hover:underline"
-                      >
-                        Sign up
-                      </button>
-                    </p>
                   </>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => handlePortalChange('student')}
-                    className="w-full py-3 px-6 rounded-full bg-[#edf2e9] hover:bg-[#e4ebd0] active:bg-[#dbe3c6] text-[#16331c] font-semibold text-xs sm:text-sm transition-all duration-200 active:scale-[0.99] flex items-center justify-center gap-2"
-                  >
-                    <GraduationCap size={16} className="text-[#16331c]" />
-                    <span>Enrolled student? Switch to Student Portal</span>
-                  </button>
                 )}
               </form>
             )}
