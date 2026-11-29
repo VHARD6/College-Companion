@@ -14,9 +14,9 @@ const Input = forwardRef<HTMLInputElement, Props>(
       <div className="relative">
         <input
           ref={ref}
-          className={`block w-full rounded-xl border ${
+          className={`block w-full min-h-[44px] rounded-xl border ${
             error ? 'border-red-400' : 'border-gray-300'
-          } px-3 py-2.5 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500 ${
+          } px-3 py-2.5 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 ${
             rightElement ? 'pr-11' : ''
           } ${className}`}
           {...rest}

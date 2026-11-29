@@ -19,7 +19,7 @@ export default function Toggle({ checked, onChange, label, disabled = false }: P
       disabled={disabled}
       onClick={() => !disabled && onChange(!checked)}
       className={`
-        relative inline-flex h-8 w-20 items-center rounded-full text-xs font-bold
+        relative inline-flex h-11 w-20 items-center rounded-full text-xs font-bold
         transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2
         disabled:opacity-40 disabled:cursor-not-allowed
         ${checked
@@ -30,7 +30,7 @@ export default function Toggle({ checked, onChange, label, disabled = false }: P
       {/* Sliding pill */}
       <span
         className={`
-          absolute h-6 w-8 rounded-full bg-white shadow transition-transform
+          absolute h-9 w-8 rounded-full bg-white shadow transition-transform
           ${checked ? 'translate-x-11' : 'translate-x-1'}
         `}
       />

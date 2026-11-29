@@ -85,9 +85,18 @@ export default function StudentHome() {
 
       <div className="p-4 space-y-4">
         {/* Greeting banner */}
-        <div className="bg-gradient-to-r from-brand-600 to-brand-500 rounded-2xl p-5 text-white shadow-sm">
-          <p className="text-sm opacity-80">Good {greeting()},</p>
-          <p className="text-xl font-bold">{profile?.name}</p>
+        <div className="bg-gradient-to-r from-brand-700 to-brand-600 rounded-2xl p-5 text-white shadow-sm">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-sm opacity-80">Good {greeting()},</p>
+              <p className="text-xl font-bold">{profile?.name}</p>
+            </div>
+            <img
+              src="/mes_logo.png"
+              alt="MES Mukunddas Lohia College of Engineering logo"
+              className="w-12 h-12 object-contain bg-white rounded-xl p-1 shrink-0 shadow-sm"
+            />
+          </div>
 
           {/* Student Academic Enrollment Info Chip */}
           {student && student.class_id && (

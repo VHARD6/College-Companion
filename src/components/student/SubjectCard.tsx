@@ -42,7 +42,14 @@ export default function SubjectCard({ summary, threshold }: Props) {
       </div>
 
       {/* Progress bar */}
-      <div className="h-2 rounded-full bg-gray-100 overflow-hidden">
+      <div
+        role="progressbar"
+        aria-valuenow={percent ?? 0}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label={`${subject.name} attendance: ${displayPercent}`}
+        className="h-2 rounded-full bg-gray-100 overflow-hidden"
+      >
         <div
           className={`h-full rounded-full transition-all ${barColor}`}
           style={{ width: `${Math.min(percent ?? 0, 100)}%` }}

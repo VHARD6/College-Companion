@@ -294,14 +294,12 @@ export default function LoginPage() {
 
         {/* Brand / Logo Header */}
         <div className="flex flex-col items-center mb-6 text-center">
-          <div
-            className={`p-3.5 rounded-2xl mb-3 transition-all ${
-              isStudent
-                ? 'bg-gradient-to-tr from-brand-600 to-sky-500 text-white shadow-md shadow-brand-500/25'
-                : 'bg-gradient-to-tr from-emerald-600 to-teal-500 text-white shadow-lg shadow-emerald-600/30'
-            }`}
-          >
-            {isStudent ? <GraduationCap size={32} /> : <Briefcase size={32} />}
+          <div className="p-2 rounded-2xl mb-3 bg-white shadow-md border border-brand-100">
+            <img
+              src="/mes_logo.png"
+              alt="MES Mukunddas Lohia College of Engineering logo"
+              className="w-16 h-16 object-contain"
+            />
           </div>
           <h1
             className={`text-2xl font-bold tracking-tight ${
