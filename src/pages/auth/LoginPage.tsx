@@ -24,6 +24,8 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import toast from 'react-hot-toast'
+import studentIllustration from '../../assets/illustrations/student.png'
+import facultyIllustration from '../../assets/illustrations/faculty.jpg'
 
 type PortalRole = 'student' | 'staff'
 type AuthMode = 'signin' | 'register' | 'forgot' | 'verify'
@@ -339,18 +341,30 @@ export default function LoginPage() {
 
         {/* Hero Branding / Header */}
         <div className="flex flex-col items-center mb-6 text-center">
-          <div className="w-14 h-14 rounded-2xl bg-[#16331c] text-white flex items-center justify-center mb-3 shadow-sm relative">
-            {isStudent ? (
-              mode === 'register' ? (
-                <UserPlus size={28} className="text-[#8de459]" />
-              ) : (
-                <GraduationCap size={28} className="text-[#8de459]" />
-              )
-            ) : (
-              <Briefcase size={28} className="text-[#8de459]" />
-            )}
-            <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-[#8de459] rounded-full border-2 border-white" />
-          </div>
+          {isStudent && mode === 'register' ? (
+            <div className="w-14 h-14 rounded-2xl bg-[#16331c] text-white flex items-center justify-center mb-3 shadow-sm relative">
+              <UserPlus size={28} className="text-[#8de459]" />
+              <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-[#8de459] rounded-full border-2 border-white" />
+            </div>
+          ) : isStudent ? (
+            <div className="mb-3 flex items-center justify-center">
+              <img
+                src={studentIllustration}
+                alt="Student Portal"
+                className="h-28 sm:h-32 w-auto object-contain select-none"
+                draggable={false}
+              />
+            </div>
+          ) : (
+            <div className="mb-3 flex items-center justify-center">
+              <img
+                src={facultyIllustration}
+                alt="Faculty & Staff Portal"
+                className="h-28 sm:h-32 w-auto object-contain select-none"
+                draggable={false}
+              />
+            </div>
+          )}
 
           <h1 className="text-2xl font-bold tracking-tight text-[#142417]">
             {isStudent
