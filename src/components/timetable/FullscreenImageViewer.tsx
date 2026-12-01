@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { X, ZoomIn, ZoomOut, RotateCcw, Download, Loader2 } from 'lucide-react'
+import { Capacitor } from '@capacitor/core'
+import { StatusBar, Style } from '@capacitor/status-bar'
 import {
   calculateFitDimensions,
   calculatePanBounds,
@@ -93,9 +95,17 @@ export default function FullscreenImageViewer({
       setZoom(1.0)
       setPan({ x: 0, y: 0 })
       activePointers.clear()
+      if (Capacitor.isNativePlatform()) {
+        StatusBar.setStyle({ style: Style.Dark }).catch(() => {})
+        StatusBar.setBackgroundColor({ color: '#000000' }).catch(() => {})
+      }
     }
     return () => {
       activePointers.clear()
+      if (Capacitor.isNativePlatform()) {
+        StatusBar.setStyle({ style: Style.Light }).catch(() => {})
+        StatusBar.setBackgroundColor({ color: '#ffffff' }).catch(() => {})
+      }
     }
   }, [isOpen, imageUrl])
 
@@ -289,7 +299,13 @@ export default function FullscreenImageViewer({
       aria-label={title}
     >
       {/* ─── Top Bar ─────────────────────────────────────────────────── */}
-      <div className="relative z-20 flex items-center justify-between px-3 py-2.5 bg-black/80 border-b border-gray-800 text-white backdrop-blur-xs">
+      <div
+        className="relative z-20 flex items-center justify-between px-3 bg-black/80 border-b border-gray-800 text-white backdrop-blur-xs"
+        style={{
+          paddingTop: 'calc(0.625rem + env(safe-area-inset-top, 0px))',
+          paddingBottom: '0.625rem',
+        }}
+      >
         <div className="min-w-0 pr-2">
           <h2 className="text-xs font-bold text-gray-100 truncate">{title}</h2>
           {dateLabel && <p className="text-[11px] text-gray-400 truncate">{dateLabel}</p>}
