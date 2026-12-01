@@ -218,7 +218,12 @@ export default function TimetableCellDrawer({
     <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-xs transition-opacity animate-in fade-in">
       <div className="w-full max-w-lg bg-white h-full shadow-2xl flex flex-col justify-between overflow-y-auto">
         {/* Header */}
-        <div className="p-4 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white z-10">
+        <div
+          className="p-4 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white z-10"
+          style={{
+            paddingTop: 'calc(1rem + env(safe-area-inset-top, 0px))',
+          }}
+        >
           <div>
             <h3 className="font-bold text-gray-900 text-base">
               {existingEntry ? 'Edit Timetable Slot' : 'Schedule Timetable Slot'}
@@ -504,7 +509,12 @@ export default function TimetableCellDrawer({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 border-t border-gray-100 flex items-center gap-3 bg-gray-50 sticky bottom-0">
+        <div
+          className="p-4 border-t border-gray-100 flex items-center gap-3 bg-gray-50 sticky bottom-0"
+          style={{
+            paddingBottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))',
+          }}
+        >
           {existingEntry && onDelete && (
             <Button
               variant="danger"

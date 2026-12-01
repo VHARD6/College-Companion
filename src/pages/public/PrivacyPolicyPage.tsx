@@ -6,26 +6,42 @@ export default function PrivacyPolicyPage() {
   const navigate = useNavigate()
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-800">
+    <div
+      className="min-h-screen min-h-[100dvh] bg-gray-50 text-gray-800"
+      style={{
+        paddingLeft: 'env(safe-area-inset-left, 0px)',
+        paddingRight: 'env(safe-area-inset-right, 0px)',
+      }}
+    >
       {/* Header */}
-      <header className="sticky top-0 z-10 bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => navigate(-1)}
-            className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-600 transition-colors"
-            aria-label="Go back"
-          >
-            <ArrowLeft size={20} />
-          </button>
+      <header
+        className="sticky top-0 z-20 bg-white border-b border-gray-200 transition-colors"
+        style={{
+          paddingTop: 'calc(0.75rem + env(safe-area-inset-top, 0px))',
+          paddingBottom: '0.75rem',
+          paddingLeft: 'calc(1rem + env(safe-area-inset-left, 0px))',
+          paddingRight: 'calc(1rem + env(safe-area-inset-right, 0px))',
+        }}
+      >
+        <div className="max-w-4xl mx-auto flex items-center justify-between w-full">
           <div className="flex items-center gap-2">
-            <Shield className="text-brand-600 shrink-0" size={20} />
-            <h1 className="text-base font-bold text-gray-900">Data Protection &amp; Privacy Notice</h1>
+            <button
+              type="button"
+              onClick={() => navigate(-1)}
+              className="min-w-[44px] min-h-[44px] -ml-2 flex items-center justify-center rounded-xl hover:bg-gray-100 active:bg-gray-200 text-gray-600 transition-colors"
+              aria-label="Go back"
+            >
+              <ArrowLeft size={20} />
+            </button>
+            <div className="flex items-center gap-2">
+              <Shield className="text-brand-600 shrink-0" size={20} />
+              <h1 className="text-sm sm:text-base font-bold text-gray-900 truncate">Data Protection &amp; Privacy Notice</h1>
+            </div>
           </div>
+          <Button size="sm" variant="outline" onClick={() => navigate('/login')}>
+            Back to Login
+          </Button>
         </div>
-        <Button size="sm" variant="outline" onClick={() => navigate('/login')}>
-          Back to Login
-        </Button>
       </header>
 
       {/* Main Content */}

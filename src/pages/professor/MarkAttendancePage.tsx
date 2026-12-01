@@ -1006,7 +1006,10 @@ export default function MarkAttendancePage() {
       />
 
       {/* ─── 3-Step Progress Indicator ─── */}
-      <div className="sticky top-[53px] z-20 bg-white border-b border-gray-200">
+      <div
+        className="sticky z-20 bg-white border-b border-gray-200"
+        style={{ top: 'var(--topbar-height, 53px)' }}
+      >
         <div className="max-w-lg mx-auto flex items-center justify-between px-4 py-2.5">
           {/* Step 1 Pill */}
           <button
