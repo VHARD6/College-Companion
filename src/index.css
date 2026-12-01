@@ -1,3 +1,11 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand · redesign: full
+ * paper: oklch(98.5% 0.004 260) · accent: oklch(37.5% 0.145 266) · display: system-ui · body: system-ui
+ * nav: kept · signature: MES crest & portal switcher · states: student, staff, register, forgot, verify
+ * axes: light/grotesk-sans/navy-gold · posture: focused-card · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P_4 H_4 E_4 S_4 R_4 V_4 · weakest: E, replaced literal hex swatches with brand tokens */
+@import "./tokens.css";
+@import "./base.css" layer(base);
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -33,8 +41,8 @@ body {
   min-height: 100dvh;
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
-  background-color: #f9fafb;
+  overflow-x: clip;
+  background-color: var(--color-paper);
   -webkit-text-size-adjust: 100%;
   touch-action: manipulation;
 }
@@ -45,7 +53,7 @@ body {
   width: 100%;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Safe Area Inset Helpers */

@@ -247,7 +247,7 @@ export default function LoginPage() {
 
   return (
     <div
-      className="min-h-screen min-h-[100dvh] relative bg-[#f4f5f0] text-[#142417] flex flex-col justify-center items-center p-4 selection:bg-[#8de459]/40 overflow-hidden"
+      className="min-h-screen min-h-[100dvh] relative bg-gray-50 text-gray-900 flex flex-col justify-center items-center p-4 selection:bg-accent/40 overflow-hidden"
       style={{
         paddingTop: 'calc(1.5rem + env(safe-area-inset-top, 0px))',
         paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom, 0px))',
@@ -258,7 +258,8 @@ export default function LoginPage() {
       {/* Background Decorative Rings/Curves inspired by Pinterest reference */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <svg
-          className="absolute -top-32 -left-32 w-[160%] max-w-none h-[140%] text-[#e2e7dc]/60"
+          aria-hidden="true"
+          className="absolute -top-32 -left-32 w-[160%] max-w-none h-[140%] text-gray-200/60"
           viewBox="0 0 1000 1000"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -271,7 +272,7 @@ export default function LoginPage() {
         </svg>
       </div>
 
-      <div className="relative w-full max-w-md bg-white rounded-[32px] p-6 sm:p-8 border border-[#e9ede4] shadow-[0_20px_50px_rgba(20,40,20,0.06)] transition-all">
+      <div className="relative w-full max-w-md bg-white rounded-[32px] p-6 sm:p-8 border border-gray-100 shadow-lg transition-colors">
         {/* Supabase Missing Configuration Banner */}
         {configError && (
           <div className="mb-6 p-3.5 bg-amber-50 border border-amber-200 rounded-2xl flex items-start gap-2.5 text-xs text-amber-800">
@@ -284,43 +285,43 @@ export default function LoginPage() {
         )}
 
         {/* Portal Switcher (Student vs Faculty & Staff) */}
-        <div className="bg-[#edf2e9] p-1.5 rounded-full flex items-center mb-6 border border-[#e2e8dd]">
+        <div className="bg-brand-50 p-1.5 rounded-full flex items-center mb-6 border border-gray-200">
           <button
             type="button"
             onClick={() => handlePortalChange('student')}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
+            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 ${
               isStudent
-                ? 'bg-[#16331c] text-white shadow-sm'
-                : 'text-[#5d6a59] hover:text-[#16331c]'
+                ? 'bg-brand-600 text-white shadow-sm'
+                : 'text-gray-600 hover:text-brand-600'
             }`}
           >
-            <GraduationCap size={16} className={isStudent ? 'text-[#8de459]' : ''} />
+            <GraduationCap size={16} className={isStudent ? 'text-accent' : ''} />
             <span>Student Portal</span>
           </button>
           <button
             type="button"
             onClick={() => handlePortalChange('staff')}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
+            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 ${
               !isStudent
-                ? 'bg-[#16331c] text-white shadow-sm'
-                : 'text-[#5d6a59] hover:text-[#16331c]'
+                ? 'bg-brand-600 text-white shadow-sm'
+                : 'text-gray-600 hover:text-brand-600'
             }`}
           >
-            <Briefcase size={16} className={!isStudent ? 'text-[#8de459]' : ''} />
+            <Briefcase size={16} className={!isStudent ? 'text-accent' : ''} />
             <span>Faculty &amp; Staff</span>
           </button>
         </div>
 
         {/* Student Mode Switcher (Sign In vs Create Account) */}
         {isStudent && mode !== 'verify' && mode !== 'forgot' && (
-          <div className="flex bg-[#f4f7f1] p-1 rounded-2xl mb-6 border border-[#e5ece1]">
+          <div className="flex bg-brand-50 p-1 rounded-2xl mb-6 border border-gray-200">
             <button
               type="button"
               onClick={() => handleModeChange('signin')}
-              className={`flex-1 py-2 text-xs sm:text-sm font-semibold text-center rounded-xl transition-all duration-200 ${
+              className={`flex-1 py-2 text-xs sm:text-sm font-semibold text-center rounded-xl transition-colors duration-200 ${
                 mode === 'signin'
-                  ? 'bg-white text-[#16331c] shadow-xs'
-                  : 'text-[#6e7b6b] hover:text-[#16331c]'
+                  ? 'bg-white text-brand-600 shadow-xs'
+                  : 'text-gray-600 hover:text-brand-600'
               }`}
             >
               Sign In
@@ -328,10 +329,10 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => handleModeChange('register')}
-              className={`flex-1 py-2 text-xs sm:text-sm font-semibold text-center rounded-xl transition-all duration-200 ${
+              className={`flex-1 py-2 text-xs sm:text-sm font-semibold text-center rounded-xl transition-colors duration-200 ${
                 mode === 'register'
-                  ? 'bg-white text-[#16331c] shadow-xs'
-                  : 'text-[#6e7b6b] hover:text-[#16331c]'
+                  ? 'bg-white text-brand-600 shadow-xs'
+                  : 'text-gray-600 hover:text-brand-600'
               }`}
             >
               Create Account
@@ -342,9 +343,9 @@ export default function LoginPage() {
         {/* Hero Branding / Header */}
         <div className="flex flex-col items-center mb-6 text-center">
           {isStudent && mode === 'register' ? (
-            <div className="w-14 h-14 rounded-2xl bg-[#16331c] text-white flex items-center justify-center mb-3 shadow-sm relative">
-              <UserPlus size={28} className="text-[#8de459]" />
-              <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-[#8de459] rounded-full border-2 border-white" />
+            <div className="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center mb-3 shadow-sm relative">
+              <UserPlus size={28} className="text-accent" />
+              <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-accent rounded-full border-2 border-white" />
             </div>
           ) : isStudent ? (
             <div className="mb-3 flex items-center justify-center">
@@ -366,7 +367,7 @@ export default function LoginPage() {
             </div>
           )}
 
-          <h1 className="text-2xl font-bold tracking-tight text-[#142417]">
+          <h1 className="text-2xl font-bold tracking-tight text-gray-900">
             {isStudent
               ? mode === 'register'
                 ? 'Create Account'
@@ -374,7 +375,7 @@ export default function LoginPage() {
               : 'Faculty Sign In'}
           </h1>
 
-          <p className="text-xs text-[#6e7b6b] mt-1 max-w-xs leading-relaxed">
+          <p className="text-xs text-gray-600 mt-1 max-w-xs leading-relaxed">
             {isStudent
               ? mode === 'register'
                 ? 'Register your profile for attendance tracking'
@@ -384,15 +385,15 @@ export default function LoginPage() {
 
           {/* Accent Feature Badge */}
           {isStudent && (
-            <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 bg-[#edf5ea] border border-[#dce8d8] rounded-full text-xs text-[#1c3a22] font-medium">
-              <Sparkles size={12} className="text-[#2b6637]" />
+            <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 bg-brand-50 border border-brand-100 rounded-full text-xs text-brand-700 font-medium">
+              <Sparkles size={12} className="text-brand-700" />
               <span>Personal &amp; college Gmail supported</span>
             </div>
           )}
 
           {!isStudent && (
-            <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 bg-[#edf5ea] border border-[#dce8d8] rounded-full text-xs text-[#1c3a22] font-medium">
-              <ShieldCheck size={12} className="text-[#2b6637]" />
+            <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 bg-brand-50 border border-brand-100 rounded-full text-xs text-brand-700 font-medium">
+              <ShieldCheck size={12} className="text-brand-700" />
               <span>Restricted Access &bull; Institutional Accounts Only</span>
             </div>
           )}
@@ -405,8 +406,8 @@ export default function LoginPage() {
               <AlertCircle size={28} />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-[#142417]">Database Verification Issue</h2>
-              <p className="text-xs text-[#6e7b6b] mt-1">
+              <h2 className="text-lg font-bold text-gray-900">Database Verification Issue</h2>
+              <p className="text-xs text-gray-600 mt-1">
                 Signed in as <span className="font-semibold">{user.email}</span>
               </p>
             </div>
@@ -421,15 +422,15 @@ export default function LoginPage() {
                 type="button"
                 disabled={checkingProfile}
                 onClick={handleCheckProfile}
-                className="w-full py-3 px-6 rounded-full bg-[#16331c] hover:bg-[#1f4527] text-white font-semibold text-sm shadow-sm transition-all active:scale-[0.99] flex items-center justify-center gap-2"
+                className="w-full py-3 px-6 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition-colors active:scale-[0.99] flex items-center justify-center gap-2"
               >
-                <RefreshCw size={16} className={checkingProfile ? 'animate-spin' : ''} />
+                <RefreshCw size={16} className={checkingProfile ? 'motion-safe:animate-spin' : ''} />
                 <span>Retry Verification</span>
               </button>
               <button
                 type="button"
                 onClick={signOut}
-                className="w-full py-3 px-6 rounded-full bg-[#edf2e9] hover:bg-[#e4ebd0] text-[#16331c] font-semibold text-xs transition-colors flex items-center justify-center gap-2"
+                className="w-full py-3 px-6 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-600 font-semibold text-xs transition-colors flex items-center justify-center gap-2"
               >
                 <LogOut size={16} />
                 <span>Sign Out</span>
@@ -445,8 +446,8 @@ export default function LoginPage() {
               <AlertCircle size={28} />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-[#142417]">Profile Initializing</h2>
-              <p className="text-xs text-[#6e7b6b] mt-1">
+              <h2 className="text-lg font-bold text-gray-900">Profile Initializing</h2>
+              <p className="text-xs text-gray-600 mt-1">
                 Signed in as <span className="font-semibold">{user.email}</span>
               </p>
             </div>
@@ -461,15 +462,15 @@ export default function LoginPage() {
                 type="button"
                 disabled={checkingProfile}
                 onClick={handleCheckProfile}
-                className="w-full py-3 px-6 rounded-full bg-[#16331c] hover:bg-[#1f4527] text-white font-semibold text-sm shadow-sm transition-all active:scale-[0.99] flex items-center justify-center gap-2"
+                className="w-full py-3 px-6 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition-colors active:scale-[0.99] flex items-center justify-center gap-2"
               >
-                <RefreshCw size={16} className={checkingProfile ? 'animate-spin' : ''} />
+                <RefreshCw size={16} className={checkingProfile ? 'motion-safe:animate-spin' : ''} />
                 <span>Retry Profile Check</span>
               </button>
               <button
                 type="button"
                 onClick={signOut}
-                className="w-full py-3 px-6 rounded-full bg-[#edf2e9] hover:bg-[#e4ebd0] text-[#16331c] font-semibold text-xs transition-colors flex items-center justify-center gap-2"
+                className="w-full py-3 px-6 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-600 font-semibold text-xs transition-colors flex items-center justify-center gap-2"
               >
                 <LogOut size={16} />
                 <span>Sign Out</span>
@@ -483,7 +484,7 @@ export default function LoginPage() {
           <>
             {/* ─── ROLE MISMATCH / ERROR BANNER WITH QUICK SWITCH ACTION ─── */}
             {error && (
-              <div className="mb-4 p-3.5 rounded-2xl border border-red-200/80 bg-red-50/80 text-xs text-red-800 space-y-2.5 transition-all text-left">
+              <div className="mb-4 p-3.5 rounded-2xl border border-red-200/80 bg-red-50/80 text-xs text-red-800 space-y-2.5 transition-colors text-left">
                 <div className="flex items-start gap-2">
                   <AlertCircle size={16} className="shrink-0 mt-0.5 text-red-600" />
                   <div className="leading-relaxed">
@@ -496,17 +497,17 @@ export default function LoginPage() {
                   <button
                     type="button"
                     onClick={() => handlePortalChange(suggestedPortal)}
-                    className="w-full py-2.5 px-4 rounded-full font-semibold text-xs flex items-center justify-center gap-2 transition-all bg-[#16331c] text-white hover:bg-[#1f4527] shadow-xs active:scale-[0.99]"
+                    className="w-full py-2.5 px-4 rounded-full font-semibold text-xs flex items-center justify-center gap-2 transition-colors bg-brand-600 text-white hover:bg-brand-700 shadow-xs active:scale-[0.99]"
                   >
                     {suggestedPortal === 'student' ? (
                       <>
-                        <GraduationCap size={15} className="text-[#8de459]" />
+                        <GraduationCap size={15} className="text-accent" />
                         <span>Switch to Student Portal</span>
                         <ArrowRight size={14} className="ml-auto" />
                       </>
                     ) : (
                       <>
-                        <Briefcase size={15} className="text-[#8de459]" />
+                        <Briefcase size={15} className="text-accent" />
                         <span>Switch to Faculty &amp; Staff Portal</span>
                         <ArrowRight size={14} className="ml-auto" />
                       </>
@@ -519,18 +520,18 @@ export default function LoginPage() {
             {/* ─── VIEW 1: EMAIL VERIFICATION REQUIRED SCREEN ─── */}
             {mode === 'verify' && (
               <div className="text-center py-2 space-y-4">
-                <div className="w-14 h-14 bg-[#16331c] text-white rounded-2xl flex items-center justify-center mx-auto shadow-sm relative">
-                  <Mail size={28} className="text-[#8de459]" />
-                  <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-[#8de459] rounded-full border-2 border-white" />
+                <div className="w-14 h-14 bg-brand-600 text-white rounded-2xl flex items-center justify-center mx-auto shadow-sm relative">
+                  <Mail size={28} className="text-accent" />
+                  <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-accent rounded-full border-2 border-white" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#142417]">Verify Your Email</h2>
-                  <p className="text-xs text-[#6e7b6b] mt-1">
+                  <h2 className="text-lg font-bold text-gray-900">Verify Your Email</h2>
+                  <p className="text-xs text-gray-600 mt-1">
                     We sent a confirmation link to:
                   </p>
-                  <p className="text-sm font-semibold text-[#16331c] mt-0.5">{registeredEmail}</p>
+                  <p className="text-sm font-semibold text-brand-600 mt-0.5">{registeredEmail}</p>
                 </div>
-                <div className="p-3.5 bg-[#edf5ea] border border-[#dce8d8] rounded-2xl text-xs text-[#1c3a22] text-left space-y-1.5 leading-relaxed">
+                <div className="p-3.5 bg-brand-50 border border-brand-100 rounded-2xl text-xs text-brand-700 text-left space-y-1.5 leading-relaxed">
                   <p>&bull; Check your inbox and click the verification link.</p>
                   <p>&bull; If you don't see it, check your spam/junk folder.</p>
                   <p>&bull; Once confirmed, return here to sign in.</p>
@@ -540,14 +541,14 @@ export default function LoginPage() {
                     type="button"
                     disabled={resending}
                     onClick={handleResendVerification}
-                    className="w-full py-3 px-6 rounded-full bg-[#8de459] hover:bg-[#82d64f] text-[#142816] font-semibold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.99] flex items-center justify-center gap-2"
+                    className="w-full py-3 px-6 rounded-full bg-accent hover:bg-accent text-brand-900 font-semibold text-xs sm:text-sm shadow-xs transition-colors active:scale-[0.99] flex items-center justify-center gap-2"
                   >
                     {resending ? 'Sending...' : 'Resend Verification Email'}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleModeChange('signin')}
-                    className="w-full py-3 px-6 rounded-full bg-[#16331c] hover:bg-[#1f4527] text-white font-semibold text-xs sm:text-sm shadow-sm transition-all active:scale-[0.99]"
+                    className="w-full py-3 px-6 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition-colors active:scale-[0.99]"
                   >
                     Back to Sign In
                   </button>
@@ -562,25 +563,25 @@ export default function LoginPage() {
                   <button
                     type="button"
                     onClick={() => handleModeChange('signin')}
-                    className="p-1.5 rounded-full text-[#5e6b5c] hover:text-[#16331c] hover:bg-[#edf2e9] transition-colors"
+                    className="p-1.5 rounded-full text-gray-600 hover:text-brand-600 hover:bg-brand-50 transition-colors"
                     aria-label="Back to sign in"
                   >
                     <ArrowLeft size={18} />
                   </button>
-                  <h2 className="text-base font-bold text-[#142417]">
+                  <h2 className="text-base font-bold text-gray-900">
                     Reset Your Password
                   </h2>
                 </div>
-                <p className="text-xs text-[#6e7b6b] leading-relaxed text-left">
+                <p className="text-xs text-gray-600 leading-relaxed text-left">
                   Enter the email address associated with your account. We will send you instructions to reset your password.
                 </p>
 
                 <div className="space-y-1.5 text-left">
-                  <label className="block text-xs font-semibold text-[#253928] pl-1">
+                  <label className="block text-xs font-semibold text-gray-800 pl-1">
                     Account Email
                   </label>
                   <div className="relative flex items-center">
-                    <div className="absolute left-4 text-[#788574] pointer-events-none">
+                    <div className="absolute left-4 text-gray-500 pointer-events-none">
                       <Mail size={18} />
                     </div>
                     <input
@@ -590,14 +591,14 @@ export default function LoginPage() {
                       placeholder={isStudent ? 'student@gmail.com' : 'faculty@gmail.com'}
                       required
                       autoComplete="email"
-                      className="w-full bg-[#fafbf9] border border-[#e2e7de] focus:border-[#16331c] focus:bg-white focus:ring-2 focus:ring-[#8de459]/30 rounded-2xl pl-11 pr-4 py-3 text-sm text-[#142417] placeholder-[#9aa596] outline-none transition-all shadow-2xs"
+                      className="w-full bg-gray-50 border border-gray-200 focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-accent/30 rounded-2xl pl-11 pr-4 py-3 text-sm text-gray-900 placeholder-gray-500 outline-none transition-colors shadow-2xs"
                     />
                   </div>
                 </div>
 
                 {forgotSent && (
-                  <div className="p-3 bg-[#edf5ea] border border-[#dce8d8] rounded-2xl text-xs text-[#1c3a22] flex items-start gap-2 text-left">
-                    <CheckCircle2 size={16} className="shrink-0 mt-0.5 text-[#2b6637]" />
+                  <div className="p-3 bg-brand-50 border border-brand-100 rounded-2xl text-xs text-brand-700 flex items-start gap-2 text-left">
+                    <CheckCircle2 size={16} className="shrink-0 mt-0.5 text-brand-700" />
                     <span>If an account exists for this email, reset instructions have been sent.</span>
                   </div>
                 )}
@@ -605,10 +606,10 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3.5 px-6 rounded-full bg-[#16331c] hover:bg-[#1f4527] active:bg-[#102414] text-white font-semibold text-sm shadow-sm transition-all active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-6 rounded-full bg-brand-600 hover:bg-brand-700 active:bg-brand-900 text-white font-semibold text-sm shadow-sm transition-colors active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   {submitting ? (
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full motion-safe:animate-spin" />
                   ) : (
                     <span>Send Reset Link</span>
                   )}
@@ -616,7 +617,7 @@ export default function LoginPage() {
 
                 <button
                   type="button"
-                  className="w-full py-3 px-6 rounded-full bg-[#edf2e9] hover:bg-[#e4ebd0] text-[#16331c] font-semibold text-xs transition-colors"
+                  className="w-full py-3 px-6 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-600 font-semibold text-xs transition-colors"
                   onClick={() => handleModeChange('signin')}
                 >
                   Cancel and Return to Sign In
@@ -628,11 +629,11 @@ export default function LoginPage() {
             {isStudent && mode === 'register' && (
               <form onSubmit={handleRegister} className="space-y-3.5">
                 <div className="space-y-1.5 text-left">
-                  <label className="block text-xs font-semibold text-[#253928] pl-1">
+                  <label className="block text-xs font-semibold text-gray-800 pl-1">
                     Full Name
                   </label>
                   <div className="relative flex items-center">
-                    <div className="absolute left-4 text-[#788574] pointer-events-none">
+                    <div className="absolute left-4 text-gray-500 pointer-events-none">
                       <User size={18} />
                     </div>
                     <input
@@ -642,17 +643,17 @@ export default function LoginPage() {
                       placeholder="e.g. Aakash Sharma"
                       required
                       autoComplete="name"
-                      className="w-full bg-[#fafbf9] border border-[#e2e7de] focus:border-[#16331c] focus:bg-white focus:ring-2 focus:ring-[#8de459]/30 rounded-2xl pl-11 pr-4 py-3 text-sm text-[#142417] placeholder-[#9aa596] outline-none transition-all shadow-2xs"
+                      className="w-full bg-gray-50 border border-gray-200 focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-accent/30 rounded-2xl pl-11 pr-4 py-3 text-sm text-gray-900 placeholder-gray-500 outline-none transition-colors shadow-2xs"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5 text-left">
-                  <label className="block text-xs font-semibold text-[#253928] pl-1">
+                  <label className="block text-xs font-semibold text-gray-800 pl-1">
                     Email Address
                   </label>
                   <div className="relative flex items-center">
-                    <div className="absolute left-4 text-[#788574] pointer-events-none">
+                    <div className="absolute left-4 text-gray-500 pointer-events-none">
                       <Mail size={18} />
                     </div>
                     <input
@@ -662,17 +663,17 @@ export default function LoginPage() {
                       placeholder="student@gmail.com"
                       required
                       autoComplete="email"
-                      className="w-full bg-[#fafbf9] border border-[#e2e7de] focus:border-[#16331c] focus:bg-white focus:ring-2 focus:ring-[#8de459]/30 rounded-2xl pl-11 pr-4 py-3 text-sm text-[#142417] placeholder-[#9aa596] outline-none transition-all shadow-2xs"
+                      className="w-full bg-gray-50 border border-gray-200 focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-accent/30 rounded-2xl pl-11 pr-4 py-3 text-sm text-gray-900 placeholder-gray-500 outline-none transition-colors shadow-2xs"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5 text-left">
-                  <label className="block text-xs font-semibold text-[#253928] pl-1">
-                    Roll / Student ID <span className="font-normal text-[#788574]">(Optional)</span>
+                  <label className="block text-xs font-semibold text-gray-800 pl-1">
+                    Roll / Student ID <span className="font-normal text-gray-500">(Optional)</span>
                   </label>
                   <div className="relative flex items-center">
-                    <div className="absolute left-4 text-[#788574] pointer-events-none">
+                    <div className="absolute left-4 text-gray-500 pointer-events-none">
                       <Hash size={18} />
                     </div>
                     <input
@@ -680,17 +681,17 @@ export default function LoginPage() {
                       value={rollNo}
                       onChange={e => setRollNo(e.target.value)}
                       placeholder="e.g. CS2026-042"
-                      className="w-full bg-[#fafbf9] border border-[#e2e7de] focus:border-[#16331c] focus:bg-white focus:ring-2 focus:ring-[#8de459]/30 rounded-2xl pl-11 pr-4 py-3 text-sm text-[#142417] placeholder-[#9aa596] outline-none transition-all shadow-2xs"
+                      className="w-full bg-gray-50 border border-gray-200 focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-accent/30 rounded-2xl pl-11 pr-4 py-3 text-sm text-gray-900 placeholder-gray-500 outline-none transition-colors shadow-2xs"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5 text-left">
-                  <label className="block text-xs font-semibold text-[#253928] pl-1">
-                    Password <span className="font-normal text-[#788574]">(min. 6 characters)</span>
+                  <label className="block text-xs font-semibold text-gray-800 pl-1">
+                    Password <span className="font-normal text-gray-500">(min. 6 characters)</span>
                   </label>
                   <div className="relative flex items-center">
-                    <div className="absolute left-4 text-[#788574] pointer-events-none">
+                    <div className="absolute left-4 text-gray-500 pointer-events-none">
                       <Lock size={18} />
                     </div>
                     <input
@@ -700,13 +701,13 @@ export default function LoginPage() {
                       placeholder="••••••••"
                       required
                       autoComplete="new-password"
-                      className="w-full bg-[#fafbf9] border border-[#e2e7de] focus:border-[#16331c] focus:bg-white focus:ring-2 focus:ring-[#8de459]/30 rounded-2xl pl-11 pr-11 py-3 text-sm text-[#142417] placeholder-[#9aa596] outline-none transition-all shadow-2xs"
+                      className="w-full bg-gray-50 border border-gray-200 focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-accent/30 rounded-2xl pl-11 pr-11 py-3 text-sm text-gray-900 placeholder-gray-500 outline-none transition-colors shadow-2xs"
                     />
                     <button
                       type="button"
                       tabIndex={-1}
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3.5 text-[#788574] hover:text-[#16331c] transition-colors p-1"
+                      className="absolute right-3.5 text-gray-500 hover:text-brand-600 transition-colors p-1"
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                     >
                       {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -715,11 +716,11 @@ export default function LoginPage() {
                 </div>
 
                 <div className="space-y-1.5 text-left">
-                  <label className="block text-xs font-semibold text-[#253928] pl-1">
+                  <label className="block text-xs font-semibold text-gray-800 pl-1">
                     Confirm Password
                   </label>
                   <div className="relative flex items-center">
-                    <div className="absolute left-4 text-[#788574] pointer-events-none">
+                    <div className="absolute left-4 text-gray-500 pointer-events-none">
                       <Lock size={18} />
                     </div>
                     <input
@@ -729,13 +730,13 @@ export default function LoginPage() {
                       placeholder="••••••••"
                       required
                       autoComplete="new-password"
-                      className="w-full bg-[#fafbf9] border border-[#e2e7de] focus:border-[#16331c] focus:bg-white focus:ring-2 focus:ring-[#8de459]/30 rounded-2xl pl-11 pr-11 py-3 text-sm text-[#142417] placeholder-[#9aa596] outline-none transition-all shadow-2xs"
+                      className="w-full bg-gray-50 border border-gray-200 focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-accent/30 rounded-2xl pl-11 pr-11 py-3 text-sm text-gray-900 placeholder-gray-500 outline-none transition-colors shadow-2xs"
                     />
                     <button
                       type="button"
                       tabIndex={-1}
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="absolute right-3.5 text-[#788574] hover:text-[#16331c] transition-colors p-1"
+                      className="absolute right-3.5 text-gray-500 hover:text-brand-600 transition-colors p-1"
                       aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                     >
                       {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -747,31 +748,31 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full mt-2 py-3.5 px-6 rounded-full bg-[#16331c] hover:bg-[#1f4527] active:bg-[#102414] text-white font-semibold text-sm sm:text-base shadow-sm transition-all duration-200 active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2"
+                  className="w-full mt-2 py-3.5 px-6 rounded-full bg-brand-600 hover:bg-brand-700 active:bg-brand-900 text-white font-semibold text-sm sm:text-base shadow-sm transition-colors duration-200 active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   {submitting ? (
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full motion-safe:animate-spin" />
                   ) : (
                     <span>Create Student Account</span>
                   )}
                 </button>
 
                 {/* DPDP Consent Text */}
-                <p className="text-xs text-[#717c6e] text-center leading-relaxed px-2">
+                <p className="text-xs text-gray-600 text-center leading-relaxed px-2">
                   By registering, you acknowledge our{' '}
-                  <Link to="/privacy" className="text-[#16331c] underline font-medium hover:text-[#1e4225]">
+                  <Link to="/privacy" className="text-brand-600 underline font-medium hover:text-brand-700">
                     Institutional Data Protection Policy
                   </Link>{' '}
                   pursuant to the DPDP Act 2023.
                 </p>
 
                 {/* Bottom Link matching Pinterest style */}
-                <p className="text-center text-xs text-[#6e7b6b] pt-1">
+                <p className="text-center text-xs text-gray-600 pt-1">
                   Already have an account?{' '}
                   <button
                     type="button"
                     onClick={() => handleModeChange('signin')}
-                    className="text-[#16331c] font-bold hover:underline"
+                    className="text-brand-600 font-bold hover:underline"
                   >
                     Log in
                   </button>
@@ -783,11 +784,11 @@ export default function LoginPage() {
             {mode === 'signin' && (
               <form onSubmit={handleSignIn} className="space-y-4">
                 <div className="space-y-1.5 text-left">
-                  <label className="block text-xs font-semibold text-[#253928] pl-1">
+                  <label className="block text-xs font-semibold text-gray-800 pl-1">
                     {isStudent ? 'Student Email' : 'Faculty / Staff Email'}
                   </label>
                   <div className="relative flex items-center">
-                    <div className="absolute left-4 text-[#788574] pointer-events-none">
+                    <div className="absolute left-4 text-gray-500 pointer-events-none">
                       <Mail size={18} />
                     </div>
                     <input
@@ -797,26 +798,26 @@ export default function LoginPage() {
                       placeholder={isStudent ? 'student@gmail.com' : 'faculty@gmail.com'}
                       required
                       autoComplete="email"
-                      className="w-full bg-[#fafbf9] border border-[#e2e7de] focus:border-[#16331c] focus:bg-white focus:ring-2 focus:ring-[#8de459]/30 rounded-2xl pl-11 pr-4 py-3 text-sm text-[#142417] placeholder-[#9aa596] outline-none transition-all shadow-2xs"
+                      className="w-full bg-gray-50 border border-gray-200 focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-accent/30 rounded-2xl pl-11 pr-4 py-3 text-sm text-gray-900 placeholder-gray-500 outline-none transition-colors shadow-2xs"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5 text-left">
                   <div className="flex items-center justify-between pl-1">
-                    <label className="block text-xs font-semibold text-[#253928]">
+                    <label className="block text-xs font-semibold text-gray-800">
                       Password
                     </label>
                     <button
                       type="button"
                       onClick={() => handleModeChange('forgot')}
-                      className="text-xs font-medium text-[#16331c] hover:underline"
+                      className="text-xs font-medium text-brand-600 hover:underline"
                     >
                       Forgot Password?
                     </button>
                   </div>
                   <div className="relative flex items-center">
-                    <div className="absolute left-4 text-[#788574] pointer-events-none">
+                    <div className="absolute left-4 text-gray-500 pointer-events-none">
                       <Lock size={18} />
                     </div>
                     <input
@@ -826,13 +827,13 @@ export default function LoginPage() {
                       placeholder="••••••••"
                       required
                       autoComplete="current-password"
-                      className="w-full bg-[#fafbf9] border border-[#e2e7de] focus:border-[#16331c] focus:bg-white focus:ring-2 focus:ring-[#8de459]/30 rounded-2xl pl-11 pr-11 py-3 text-sm text-[#142417] placeholder-[#9aa596] outline-none transition-all shadow-2xs"
+                      className="w-full bg-gray-50 border border-gray-200 focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-accent/30 rounded-2xl pl-11 pr-11 py-3 text-sm text-gray-900 placeholder-gray-500 outline-none transition-colors shadow-2xs"
                     />
                     <button
                       type="button"
                       tabIndex={-1}
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3.5 text-[#788574] hover:text-[#16331c] transition-colors p-1"
+                      className="absolute right-3.5 text-gray-500 hover:text-brand-600 transition-colors p-1"
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                     >
                       {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -844,10 +845,10 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full mt-2 py-3.5 px-6 rounded-full bg-[#16331c] hover:bg-[#1f4527] active:bg-[#102414] text-white font-semibold text-sm sm:text-base shadow-sm transition-all duration-200 active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2"
+                  className="w-full mt-2 py-3.5 px-6 rounded-full bg-brand-600 hover:bg-brand-700 active:bg-brand-900 text-white font-semibold text-sm sm:text-base shadow-sm transition-colors duration-200 active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   {submitting ? (
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full motion-safe:animate-spin" />
                   ) : (
                     <span>
                       {isStudent ? 'Sign In to Student Portal' : 'Sign In to Faculty Portal'}
@@ -860,9 +861,9 @@ export default function LoginPage() {
                   <>
                     <div className="relative my-4 flex items-center justify-center">
                       <div className="absolute inset-0 flex items-center">
-                        <div className="w-full border-t border-[#e8ece4]" />
+                        <div className="w-full border-t border-gray-200" />
                       </div>
-                      <span className="relative px-3 bg-white text-xs text-[#8c9788] uppercase tracking-wider">
+                      <span className="relative px-3 bg-white text-xs text-gray-500">
                         or
                       </span>
                     </div>
@@ -870,9 +871,9 @@ export default function LoginPage() {
                     <button
                       type="button"
                       onClick={() => handlePortalChange('student')}
-                      className="w-full py-3 px-6 rounded-full bg-[#edf2e9] hover:bg-[#e4ebd0] active:bg-[#dbe3c6] text-[#16331c] font-semibold text-xs sm:text-sm transition-all duration-200 active:scale-[0.99] flex items-center justify-center gap-2"
+                      className="w-full py-3 px-6 rounded-full bg-brand-50 hover:bg-brand-100 active:bg-brand-200 text-brand-600 font-semibold text-xs sm:text-sm transition-colors duration-200 active:scale-[0.99] flex items-center justify-center gap-2"
                     >
-                      <GraduationCap size={16} className="text-[#16331c]" />
+                      <GraduationCap size={16} className="text-brand-600" />
                       <span>Enrolled student? Switch to Student Portal</span>
                     </button>
                   </>
@@ -881,7 +882,7 @@ export default function LoginPage() {
             )}
 
             {/* Footer Guidance & Compliance */}
-            <div className="mt-6 pt-4 border-t border-[#e8ece4] text-center text-xs text-[#717c6e] space-y-2">
+            <div className="mt-6 pt-4 border-t border-gray-200 text-center text-xs text-gray-600 space-y-2">
               <p>
                 {isStudent
                   ? 'Faculty member or Administrator? Switch to Faculty & Staff above.'
@@ -890,7 +891,7 @@ export default function LoginPage() {
               <div>
                 <Link
                   to="/privacy"
-                  className="text-xs text-[#5e6b5c] hover:text-[#16331c] underline transition-colors"
+                  className="text-xs text-gray-600 hover:text-brand-600 underline transition-colors"
                 >
                   Institutional Data Protection &amp; Student Privacy Rights (DPDP Act 2023)
                 </Link>
