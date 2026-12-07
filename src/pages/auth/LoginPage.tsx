@@ -4,16 +4,17 @@ import { useAuth } from '../../hooks/useAuth'
 import { normalizeEmail, validateEmail, validatePassword } from '../../lib/authUtils'
 import { Capacitor } from '@capacitor/core'
 import { StatusBar, Style } from '@capacitor/status-bar'
+import SoftAurora from '../../components/reactbits/SoftAurora'
+import ShinyText from '../../components/reactbits/ShinyText'
 import {
   GraduationCap,
   Briefcase,
-  Sparkles,
   Eye,
   EyeOff,
   Mail,
+  Phone,
   Lock,
   User,
-  UserPlus,
   Hash,
   AlertCircle,
   CheckCircle2,
@@ -22,10 +23,9 @@ import {
   RefreshCw,
   LogOut,
   ArrowRight,
+  X,
 } from 'lucide-react'
 import toast from 'react-hot-toast'
-import studentIllustration from '../../assets/illustrations/student.png'
-import facultyIllustration from '../../assets/illustrations/faculty.jpg'
 
 type PortalRole = 'student' | 'staff'
 type AuthMode = 'signin' | 'register' | 'forgot' | 'verify'
@@ -46,6 +46,9 @@ export default function LoginPage() {
     configError,
   } = useAuth()
   const navigate = useNavigate()
+
+  // Toggle between cosmetic Google/Phone landing and temporary Email Login sheet
+  const [showEmailModal, setShowEmailModal] = useState(false)
 
   // Navigation & state
   const [portal, setPortal] = useState<PortalRole>('student')
@@ -83,14 +86,13 @@ export default function LoginPage() {
 
   const isStudent = portal === 'student'
 
-  // Configure native status bar to match the warm off-white minimalist theme
+  // Configure native status bar to match deep navy atmospheric theme
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return
-    StatusBar.setStyle({ style: Style.Light }).catch(() => {})
-    StatusBar.setBackgroundColor({ color: '#f4f5f0' }).catch(() => {})
-  }, [portal])
+    StatusBar.setStyle({ style: Style.Dark }).catch(() => {})
+    StatusBar.setBackgroundColor({ color: '#0a1438' }).catch(() => {})
+  }, [])
 
-  // Clear errors and mismatch flags when switching portal or mode
   const handlePortalChange = (newPortal: PortalRole) => {
     setPortal(newPortal)
     setMode('signin')
@@ -221,7 +223,6 @@ export default function LoginPage() {
     }
   }
 
-  // Handle Resend Verification
   const handleResendVerification = async () => {
     if (!registeredEmail) return
     setResending(true)
@@ -235,7 +236,6 @@ export default function LoginPage() {
     }
   }
 
-  // Handle Profile Recheck
   const handleCheckProfile = async () => {
     setCheckingProfile(true)
     try {
@@ -245,661 +245,576 @@ export default function LoginPage() {
     }
   }
 
+  const showProfileIssue = Boolean(user && !profile && !loading)
+
   return (
     <div
-      className="min-h-screen min-h-[100dvh] relative bg-gray-50 text-gray-900 flex flex-col justify-center items-center p-4 selection:bg-accent/40 overflow-hidden"
+      className="min-h-screen min-h-[100dvh] relative bg-brand-900 text-white flex flex-col justify-between overflow-hidden"
       style={{
         paddingTop: 'calc(1.5rem + env(safe-area-inset-top, 0px))',
         paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom, 0px))',
-        paddingLeft: 'calc(1rem + env(safe-area-inset-left, 0px))',
-        paddingRight: 'calc(1rem + env(safe-area-inset-right, 0px))',
+        paddingLeft: 'calc(1.25rem + env(safe-area-inset-left, 0px))',
+        paddingRight: 'calc(1.25rem + env(safe-area-inset-right, 0px))',
       }}
     >
-      {/* Background Decorative Rings/Curves inspired by Pinterest reference */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <svg
-          aria-hidden="true"
-          className="absolute -top-32 -left-32 w-[160%] max-w-none h-[140%] text-gray-200/60"
-          viewBox="0 0 1000 1000"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <circle cx="200" cy="200" r="280" stroke="currentColor" strokeWidth="1.2" />
-          <circle cx="200" cy="200" r="420" stroke="currentColor" strokeWidth="1.2" />
-          <circle cx="200" cy="200" r="580" stroke="currentColor" strokeWidth="1.2" />
-          <circle cx="200" cy="200" r="760" stroke="currentColor" strokeWidth="1.2" />
-          <circle cx="200" cy="200" r="960" stroke="currentColor" strokeWidth="1.2" />
-        </svg>
+      {/* Atmospheric Royal Navy Glow Background (React Bits SoftAurora) */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <SoftAurora
+          color1="#273A87"
+          color2="#3d56b3"
+          brightness={1.15}
+          speed={0.45}
+          scale={1.4}
+          enableMouseInteraction={false}
+          clickPulse={false}
+          opacity={0.95}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-900/35 via-transparent to-brand-900/80" />
       </div>
 
-      <div className="relative w-full max-w-md bg-white rounded-[32px] p-6 sm:p-8 border border-gray-100 shadow-lg transition-colors">
-        {/* Supabase Missing Configuration Banner */}
+      {/* Top Spacer / Config Warning */}
+      <div className="relative z-10 w-full max-w-md mx-auto">
         {configError && (
-          <div className="mb-6 p-3.5 bg-amber-50 border border-amber-200 rounded-2xl flex items-start gap-2.5 text-xs text-amber-800">
-            <AlertCircle size={18} className="text-amber-600 shrink-0 mt-0.5" />
+          <div className="p-3 bg-amber-950/70 border border-amber-400/40 rounded-2xl flex items-start gap-2.5 text-xs text-amber-100 backdrop-blur-md">
+            <AlertCircle size={16} className="text-amber-300 shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold text-amber-900">Configuration Notice</p>
-              <p>{configError}</p>
+              <p className="font-semibold">Configuration Notice</p>
+              <p className="opacity-90">{configError}</p>
             </div>
           </div>
         )}
+      </div>
 
-        {/* Portal Switcher (Student vs Faculty & Staff) */}
-        <div className="bg-brand-50 p-1.5 rounded-full flex items-center mb-6 border border-gray-200">
+      {/* Center Hero Brand */}
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-2 py-8">
+        <div className="p-2.5 rounded-3xl bg-white/95 shadow-xl border border-white/30 mb-5">
+          <img
+            src="/mes_logo.png"
+            alt="MES Mukunddas Lohia College of Engineering logo"
+            className="w-16 h-16 object-contain"
+          />
+        </div>
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          <ShinyText
+            text="College Companion"
+            color="#ffffff"
+            shineColor="#DAB56E"
+            speed={3}
+          />
+        </h1>
+        <p className="mt-3 text-sm sm:text-base text-white/85 max-w-xs leading-relaxed">
+          MES Mukunddas Lohia College of Engineering. Attendance &amp; timetable in one place.
+        </p>
+      </div>
+
+      {/* Bottom Action Stack: Google + Phone + Small Circle Temporary Email */}
+      <div className="relative z-10 w-full max-w-md mx-auto space-y-3 pb-2">
+        <button
+          type="button"
+          onClick={() => toast('Google Sign-In will be enabled soon.')}
+          className="w-full min-h-[52px] px-6 rounded-full bg-white text-gray-900 font-semibold text-sm sm:text-base shadow-lg hover:bg-gray-50 active:scale-[0.99] transition-colors flex items-center justify-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-900"
+        >
+          <GoogleMark />
+          <span>Continue with Google</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => toast('Phone OTP Sign-In will be enabled soon.')}
+          className="w-full min-h-[52px] px-6 rounded-full bg-white text-gray-900 font-semibold text-sm sm:text-base shadow-lg hover:bg-gray-50 active:scale-[0.99] transition-colors flex items-center justify-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-900"
+        >
+          <Phone size={18} className="text-brand-600" />
+          <span>Continue with Phone</span>
+        </button>
+
+        {/* Small circle for temporary Email Login access */}
+        <div className="pt-2 flex flex-col items-center gap-1.5">
           <button
             type="button"
-            onClick={() => handlePortalChange('student')}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 ${
-              isStudent
-                ? 'bg-brand-600 text-white shadow-sm'
-                : 'text-gray-600 hover:text-brand-600'
-            }`}
+            onClick={() => setShowEmailModal(true)}
+            aria-label="Temporary Email Sign-In"
+            title="Temporary Email Sign-In"
+            className="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white backdrop-blur-md flex items-center justify-center transition-colors active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-900"
           >
-            <GraduationCap size={16} className={isStudent ? 'text-accent' : ''} />
-            <span>Student Portal</span>
+            <Mail size={18} />
           </button>
-          <button
-            type="button"
-            onClick={() => handlePortalChange('staff')}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 ${
-              !isStudent
-                ? 'bg-brand-600 text-white shadow-sm'
-                : 'text-gray-600 hover:text-brand-600'
-            }`}
-          >
-            <Briefcase size={16} className={!isStudent ? 'text-accent' : ''} />
-            <span>Faculty &amp; Staff</span>
-          </button>
+          <span className="text-xs text-white/65">Temporary email access</span>
         </div>
 
-        {/* Student Mode Switcher (Sign In vs Create Account) */}
-        {isStudent && mode !== 'verify' && mode !== 'forgot' && (
-          <div className="flex bg-brand-50 p-1 rounded-2xl mb-6 border border-gray-200">
-            <button
-              type="button"
-              onClick={() => handleModeChange('signin')}
-              className={`flex-1 py-2 text-xs sm:text-sm font-semibold text-center rounded-xl transition-colors duration-200 ${
-                mode === 'signin'
-                  ? 'bg-white text-brand-600 shadow-xs'
-                  : 'text-gray-600 hover:text-brand-600'
-              }`}
-            >
-              Sign In
-            </button>
-            <button
-              type="button"
-              onClick={() => handleModeChange('register')}
-              className={`flex-1 py-2 text-xs sm:text-sm font-semibold text-center rounded-xl transition-colors duration-200 ${
-                mode === 'register'
-                  ? 'bg-white text-brand-600 shadow-xs'
-                  : 'text-gray-600 hover:text-brand-600'
-              }`}
-            >
-              Create Account
-            </button>
-          </div>
-        )}
-
-        {/* Hero Branding / Header */}
-        <div className="flex flex-col items-center mb-6 text-center">
-          {isStudent && mode === 'register' ? (
-            <div className="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center mb-3 shadow-sm relative">
-              <UserPlus size={28} className="text-accent" />
-              <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-accent rounded-full border-2 border-white" />
-            </div>
-          ) : isStudent ? (
-            <div className="mb-3 flex items-center justify-center">
-              <img
-                src={studentIllustration}
-                alt="Student Portal"
-                className="h-28 sm:h-32 w-auto object-contain select-none"
-                draggable={false}
-              />
-            </div>
-          ) : (
-            <div className="mb-3 flex items-center justify-center">
-              <img
-                src={facultyIllustration}
-                alt="Faculty & Staff Portal"
-                className="h-28 sm:h-32 w-auto object-contain select-none"
-                draggable={false}
-              />
-            </div>
-          )}
-
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900">
-            {isStudent
-              ? mode === 'register'
-                ? 'Create Account'
-                : 'Student Login'
-              : 'Faculty Sign In'}
-          </h1>
-
-          <p className="text-xs text-gray-600 mt-1 max-w-xs leading-relaxed">
-            {isStudent
-              ? mode === 'register'
-                ? 'Register your profile for attendance tracking'
-                : 'Sign in to access your attendance and academic timetable'
-              : 'Official faculty attendance & session management'}
-          </p>
-
-          {/* Accent Feature Badge */}
-          {isStudent && (
-            <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 bg-brand-50 border border-brand-100 rounded-full text-xs text-brand-700 font-medium">
-              <Sparkles size={12} className="text-brand-700" />
-              <span>Personal &amp; college Gmail supported</span>
-            </div>
-          )}
-
-          {!isStudent && (
-            <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 bg-brand-50 border border-brand-100 rounded-full text-xs text-brand-700 font-medium">
-              <ShieldCheck size={12} className="text-brand-700" />
-              <span>Restricted Access &bull; Institutional Accounts Only</span>
-            </div>
-          )}
+        <div className="pt-2 flex items-center justify-center">
+          <Link
+            to="/privacy"
+            className="text-xs text-white/75 hover:text-white underline underline-offset-4 transition-colors text-center"
+          >
+            Institutional Data Protection Policy (DPDP Act 2023)
+          </Link>
         </div>
+      </div>
 
-        {/* ─── DATABASE VERIFICATION ERROR SCREEN ─── */}
-        {user && !profile && !loading && profileError && profileError !== 'Profile record not found.' && (
-          <div className="text-center py-4 space-y-4">
-            <div className="w-14 h-14 bg-red-100 text-red-700 rounded-2xl flex items-center justify-center mx-auto">
-              <AlertCircle size={28} />
-            </div>
-            <div>
-              <h2 className="text-lg font-bold text-gray-900">Database Verification Issue</h2>
-              <p className="text-xs text-gray-600 mt-1">
-                Signed in as <span className="font-semibold">{user.email}</span>
-              </p>
-            </div>
-            <div className="p-3.5 bg-red-50 border border-red-200 rounded-2xl text-xs text-red-800 text-left space-y-1.5 leading-relaxed">
-              <p>{profileError}</p>
-              <p className="text-xs text-red-700">
-                <strong>For Administrators:</strong> If infinite recursion occurred, please run migration <code className="bg-red-100 px-1 py-0.5 rounded">007_fix_rls_recursion_and_profile_verification.sql</code> in the Supabase SQL Editor.
-              </p>
-            </div>
-            <div className="space-y-2 pt-2">
+      {/* ─── TEMPORARY EMAIL LOGIN / PROFILE RECOVERY MODAL ─── */}
+      {(showEmailModal || showProfileIssue) && (
+        <div
+          className="fixed inset-0 z-50 bg-brand-900/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Temporary Email Sign-In"
+        >
+          <div className="relative w-full max-w-md bg-white text-gray-900 rounded-3xl p-6 sm:p-7 shadow-2xl border border-brand-100 my-auto">
+            {!showProfileIssue && (
               <button
                 type="button"
-                disabled={checkingProfile}
-                onClick={handleCheckProfile}
-                className="w-full py-3 px-6 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition-colors active:scale-[0.99] flex items-center justify-center gap-2"
+                onClick={() => setShowEmailModal(false)}
+                aria-label="Close email login"
+                className="absolute top-4 right-4 w-11 h-11 rounded-full hover:bg-gray-100 text-gray-500 hover:text-gray-800 flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
               >
-                <RefreshCw size={16} className={checkingProfile ? 'motion-safe:animate-spin' : ''} />
-                <span>Retry Verification</span>
+                <X size={20} />
               </button>
-              <button
-                type="button"
-                onClick={signOut}
-                className="w-full py-3 px-6 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-600 font-semibold text-xs transition-colors flex items-center justify-center gap-2"
-              >
-                <LogOut size={16} />
-                <span>Sign Out</span>
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* ─── PENDING PROFILE RECONCILIATION SCREEN ─── */}
-        {isProfilePending && user && (
-          <div className="text-center py-4 space-y-4">
-            <div className="w-14 h-14 bg-amber-100 text-amber-700 rounded-2xl flex items-center justify-center mx-auto">
-              <AlertCircle size={28} />
-            </div>
-            <div>
-              <h2 className="text-lg font-bold text-gray-900">Profile Initializing</h2>
-              <p className="text-xs text-gray-600 mt-1">
-                Signed in as <span className="font-semibold">{user.email}</span>
-              </p>
-            </div>
-            <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-2xl text-xs text-amber-800 text-left space-y-1.5 leading-relaxed">
-              <p>Your authentication succeeded, but your user profile has not been initialized in the database yet.</p>
-              <p className="text-xs text-amber-700">
-                <strong>For Administrators:</strong> Please ensure migration <code className="bg-amber-100 px-1 py-0.5 rounded">007_fix_rls_recursion_and_profile_verification.sql</code> has been run in the Supabase SQL Editor.
-              </p>
-            </div>
-            <div className="space-y-2 pt-2">
-              <button
-                type="button"
-                disabled={checkingProfile}
-                onClick={handleCheckProfile}
-                className="w-full py-3 px-6 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition-colors active:scale-[0.99] flex items-center justify-center gap-2"
-              >
-                <RefreshCw size={16} className={checkingProfile ? 'motion-safe:animate-spin' : ''} />
-                <span>Retry Profile Check</span>
-              </button>
-              <button
-                type="button"
-                onClick={signOut}
-                className="w-full py-3 px-6 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-600 font-semibold text-xs transition-colors flex items-center justify-center gap-2"
-              >
-                <LogOut size={16} />
-                <span>Sign Out</span>
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* If not pending profile and no active user database error, show normal portal flows */}
-        {(!user || profile) && (
-          <>
-            {/* ─── ROLE MISMATCH / ERROR BANNER WITH QUICK SWITCH ACTION ─── */}
-            {error && (
-              <div className="mb-4 p-3.5 rounded-2xl border border-red-200/80 bg-red-50/80 text-xs text-red-800 space-y-2.5 transition-colors text-left">
-                <div className="flex items-start gap-2">
-                  <AlertCircle size={16} className="shrink-0 mt-0.5 text-red-600" />
-                  <div className="leading-relaxed">
-                    <p className="font-semibold">{error}</p>
-                  </div>
-                </div>
-
-                {/* Actionable Switch Button when Role Mismatch is detected */}
-                {suggestedPortal && (
-                  <button
-                    type="button"
-                    onClick={() => handlePortalChange(suggestedPortal)}
-                    className="w-full py-2.5 px-4 rounded-full font-semibold text-xs flex items-center justify-center gap-2 transition-colors bg-brand-600 text-white hover:bg-brand-700 shadow-xs active:scale-[0.99]"
-                  >
-                    {suggestedPortal === 'student' ? (
-                      <>
-                        <GraduationCap size={15} className="text-accent" />
-                        <span>Switch to Student Portal</span>
-                        <ArrowRight size={14} className="ml-auto" />
-                      </>
-                    ) : (
-                      <>
-                        <Briefcase size={15} className="text-accent" />
-                        <span>Switch to Faculty &amp; Staff Portal</span>
-                        <ArrowRight size={14} className="ml-auto" />
-                      </>
-                    )}
-                  </button>
-                )}
-              </div>
             )}
 
-            {/* ─── VIEW 1: EMAIL VERIFICATION REQUIRED SCREEN ─── */}
-            {mode === 'verify' && (
+            {/* Database Verification Error Screen */}
+            {user && !profile && !loading && profileError && profileError !== 'Profile record not found.' ? (
               <div className="text-center py-2 space-y-4">
-                <div className="w-14 h-14 bg-brand-600 text-white rounded-2xl flex items-center justify-center mx-auto shadow-sm relative">
-                  <Mail size={28} className="text-accent" />
-                  <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-accent rounded-full border-2 border-white" />
+                <div className="w-14 h-14 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto">
+                  <AlertCircle size={28} />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-gray-900">Verify Your Email</h2>
+                  <h2 className="text-lg font-bold text-gray-900">Database Verification Issue</h2>
                   <p className="text-xs text-gray-600 mt-1">
-                    We sent a confirmation link to:
+                    Signed in as <span className="font-semibold">{user.email}</span>
                   </p>
-                  <p className="text-sm font-semibold text-brand-600 mt-0.5">{registeredEmail}</p>
                 </div>
-                <div className="p-3.5 bg-brand-50 border border-brand-100 rounded-2xl text-xs text-brand-700 text-left space-y-1.5 leading-relaxed">
-                  <p>&bull; Check your inbox and click the verification link.</p>
-                  <p>&bull; If you don't see it, check your spam/junk folder.</p>
-                  <p>&bull; Once confirmed, return here to sign in.</p>
+                <div className="p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-800 text-left leading-relaxed">
+                  <p>{profileError}</p>
                 </div>
-                <div className="space-y-2 pt-2">
+                <div className="space-y-2 pt-1">
                   <button
                     type="button"
-                    disabled={resending}
-                    onClick={handleResendVerification}
-                    className="w-full py-3 px-6 rounded-full bg-accent hover:bg-accent text-brand-900 font-semibold text-xs sm:text-sm shadow-xs transition-colors active:scale-[0.99] flex items-center justify-center gap-2"
+                    onClick={handleCheckProfile}
+                    className="w-full min-h-[44px] py-2.5 px-5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
                   >
-                    {resending ? 'Sending...' : 'Resend Verification Email'}
+                    <RefreshCw size={16} className={checkingProfile ? 'motion-safe:animate-spin' : ''} />
+                    <span>Retry Verification</span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleModeChange('signin')}
-                    className="w-full py-3 px-6 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition-colors active:scale-[0.99]"
+                    className="w-full min-h-[44px] py-2.5 px-5 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
+                    onClick={() => signOut()}
                   >
-                    Back to Sign In
+                    <LogOut size={16} />
+                    <span>Sign Out</span>
                   </button>
                 </div>
               </div>
-            )}
-
-            {/* ─── VIEW 2: FORGOT PASSWORD ─── */}
-            {mode === 'forgot' && (
-              <form onSubmit={handleForgotPassword} className="space-y-4">
-                <div className="flex items-center gap-2 mb-2">
+            ) : user && !profile && !loading && (isProfilePending || profileError === 'Profile record not found.') ? (
+              <div className="text-center py-2 space-y-4">
+                <div className="w-14 h-14 bg-amber-50 text-amber-600 rounded-full flex items-center justify-center mx-auto">
+                  <AlertCircle size={28} />
+                </div>
+                <div>
+                  <h2 className="text-lg font-bold text-gray-900">Profile Setup Pending</h2>
+                  <p className="text-xs text-gray-600 mt-1">
+                    Signed in as <span className="font-semibold">{user.email}</span>, but no college profile was found yet.
+                  </p>
+                </div>
+                <div className="space-y-2 pt-1">
                   <button
                     type="button"
-                    onClick={() => handleModeChange('signin')}
-                    className="p-1.5 rounded-full text-gray-600 hover:text-brand-600 hover:bg-brand-50 transition-colors"
-                    aria-label="Back to sign in"
+                    onClick={handleCheckProfile}
+                    className="w-full min-h-[44px] py-2.5 px-5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
                   >
-                    <ArrowLeft size={18} />
+                    <RefreshCw size={16} className={checkingProfile ? 'motion-safe:animate-spin' : ''} />
+                    <span>Retry Profile Check</span>
                   </button>
-                  <h2 className="text-base font-bold text-gray-900">
-                    Reset Your Password
-                  </h2>
+                  <button
+                    type="button"
+                    className="w-full min-h-[44px] py-2.5 px-5 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
+                    onClick={() => signOut()}
+                  >
+                    <LogOut size={16} />
+                    <span>Sign Out</span>
+                  </button>
                 </div>
-                <p className="text-xs text-gray-600 leading-relaxed text-left">
-                  Enter the email address associated with your account. We will send you instructions to reset your password.
-                </p>
-
-                <div className="space-y-1.5 text-left">
-                  <label className="block text-xs font-semibold text-gray-800 pl-1">
-                    Account Email
-                  </label>
-                  <div className="relative flex items-center">
-                    <div className="absolute left-4 text-gray-500 pointer-events-none">
-                      <Mail size={18} />
-                    </div>
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={e => setEmail(e.target.value)}
-                      placeholder={isStudent ? 'student@gmail.com' : 'faculty@gmail.com'}
-                      required
-                      autoComplete="email"
-                      className="w-full bg-gray-50 border border-gray-200 focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-accent/30 rounded-2xl pl-11 pr-4 py-3 text-sm text-gray-900 placeholder-gray-500 outline-none transition-colors shadow-2xs"
-                    />
-                  </div>
+              </div>
+            ) : (
+              <>
+                <div className="mb-5 pr-8">
+                  <h2 className="text-lg font-bold text-gray-900">Temporary Email Access</h2>
+                  <p className="text-xs text-gray-500 mt-0.5">
+                    Use your existing email credentials while Google &amp; Phone sign-in are being configured.
+                  </p>
                 </div>
 
-                {forgotSent && (
-                  <div className="p-3 bg-brand-50 border border-brand-100 rounded-2xl text-xs text-brand-700 flex items-start gap-2 text-left">
-                    <CheckCircle2 size={16} className="shrink-0 mt-0.5 text-brand-700" />
-                    <span>If an account exists for this email, reset instructions have been sent.</span>
+                {/* Portal Switcher (Student vs Staff) */}
+                <div className="p-1 rounded-2xl bg-gray-100 border border-gray-200 flex items-center mb-4">
+                  <button
+                    type="button"
+                    onClick={() => handlePortalChange('student')}
+                    className={`flex-1 min-h-[44px] flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
+                      isStudent
+                        ? 'bg-white text-brand-700 shadow-sm'
+                        : 'text-gray-600 hover:text-gray-900'
+                    }`}
+                  >
+                    <GraduationCap size={16} />
+                    <span>Student</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handlePortalChange('staff')}
+                    className={`flex-1 min-h-[44px] flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
+                      !isStudent
+                        ? 'bg-white text-brand-700 shadow-sm'
+                        : 'text-gray-600 hover:text-gray-900'
+                    }`}
+                  >
+                    <Briefcase size={16} />
+                    <span>Staff / Faculty</span>
+                  </button>
+                </div>
+
+                {!isStudent && mode === 'signin' && (
+                  <div className="mb-4 p-3 bg-brand-50 border border-brand-100 rounded-2xl flex items-start gap-2.5 text-xs text-brand-800">
+                    <ShieldCheck size={16} className="text-brand-600 shrink-0 mt-0.5" />
+                    <p>Faculty &amp; Admin accounts are provisioned by college administration.</p>
                   </div>
                 )}
 
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full py-3.5 px-6 rounded-full bg-brand-600 hover:bg-brand-700 active:bg-brand-900 text-white font-semibold text-sm shadow-sm transition-colors active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2"
-                >
-                  {submitting ? (
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full motion-safe:animate-spin" />
-                  ) : (
-                    <span>Send Reset Link</span>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  className="w-full py-3 px-6 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-600 font-semibold text-xs transition-colors"
-                  onClick={() => handleModeChange('signin')}
-                >
-                  Cancel and Return to Sign In
-                </button>
-              </form>
-            )}
-
-            {/* ─── VIEW 3: STUDENT REGISTRATION (STUDENT PORTAL ONLY) ─── */}
-            {isStudent && mode === 'register' && (
-              <form onSubmit={handleRegister} className="space-y-3.5">
-                <div className="space-y-1.5 text-left">
-                  <label className="block text-xs font-semibold text-gray-800 pl-1">
-                    Full Name
-                  </label>
-                  <div className="relative flex items-center">
-                    <div className="absolute left-4 text-gray-500 pointer-events-none">
-                      <User size={18} />
-                    </div>
-                    <input
-                      type="text"
-                      value={name}
-                      onChange={e => setName(e.target.value)}
-                      placeholder="e.g. Aakash Sharma"
-                      required
-                      autoComplete="name"
-                      className="w-full bg-gray-50 border border-gray-200 focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-accent/30 rounded-2xl pl-11 pr-4 py-3 text-sm text-gray-900 placeholder-gray-500 outline-none transition-colors shadow-2xs"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-1.5 text-left">
-                  <label className="block text-xs font-semibold text-gray-800 pl-1">
-                    Email Address
-                  </label>
-                  <div className="relative flex items-center">
-                    <div className="absolute left-4 text-gray-500 pointer-events-none">
-                      <Mail size={18} />
-                    </div>
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={e => setEmail(e.target.value)}
-                      placeholder="student@gmail.com"
-                      required
-                      autoComplete="email"
-                      className="w-full bg-gray-50 border border-gray-200 focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-accent/30 rounded-2xl pl-11 pr-4 py-3 text-sm text-gray-900 placeholder-gray-500 outline-none transition-colors shadow-2xs"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-1.5 text-left">
-                  <label className="block text-xs font-semibold text-gray-800 pl-1">
-                    Roll / Student ID <span className="font-normal text-gray-500">(Optional)</span>
-                  </label>
-                  <div className="relative flex items-center">
-                    <div className="absolute left-4 text-gray-500 pointer-events-none">
-                      <Hash size={18} />
-                    </div>
-                    <input
-                      type="text"
-                      value={rollNo}
-                      onChange={e => setRollNo(e.target.value)}
-                      placeholder="e.g. CS2026-042"
-                      className="w-full bg-gray-50 border border-gray-200 focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-accent/30 rounded-2xl pl-11 pr-4 py-3 text-sm text-gray-900 placeholder-gray-500 outline-none transition-colors shadow-2xs"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-1.5 text-left">
-                  <label className="block text-xs font-semibold text-gray-800 pl-1">
-                    Password <span className="font-normal text-gray-500">(min. 6 characters)</span>
-                  </label>
-                  <div className="relative flex items-center">
-                    <div className="absolute left-4 text-gray-500 pointer-events-none">
-                      <Lock size={18} />
-                    </div>
-                    <input
-                      type={showPassword ? 'text' : 'password'}
-                      value={password}
-                      onChange={e => setPassword(e.target.value)}
-                      placeholder="••••••••"
-                      required
-                      autoComplete="new-password"
-                      className="w-full bg-gray-50 border border-gray-200 focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-accent/30 rounded-2xl pl-11 pr-11 py-3 text-sm text-gray-900 placeholder-gray-500 outline-none transition-colors shadow-2xs"
-                    />
+                {isStudent && mode !== 'verify' && mode !== 'forgot' && (
+                  <div className="flex border-b border-gray-200 mb-4">
                     <button
                       type="button"
-                      tabIndex={-1}
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3.5 text-gray-500 hover:text-brand-600 transition-colors p-1"
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      onClick={() => handleModeChange('signin')}
+                      className={`flex-1 min-h-[44px] py-2 text-sm font-semibold text-center border-b-2 transition-colors ${
+                        mode === 'signin'
+                          ? 'border-brand-600 text-brand-600'
+                          : 'border-transparent text-gray-500 hover:text-gray-800'
+                      }`}
                     >
-                      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                      Sign In
                     </button>
-                  </div>
-                </div>
-
-                <div className="space-y-1.5 text-left">
-                  <label className="block text-xs font-semibold text-gray-800 pl-1">
-                    Confirm Password
-                  </label>
-                  <div className="relative flex items-center">
-                    <div className="absolute left-4 text-gray-500 pointer-events-none">
-                      <Lock size={18} />
-                    </div>
-                    <input
-                      type={showConfirmPassword ? 'text' : 'password'}
-                      value={confirmPassword}
-                      onChange={e => setConfirmPassword(e.target.value)}
-                      placeholder="••••••••"
-                      required
-                      autoComplete="new-password"
-                      className="w-full bg-gray-50 border border-gray-200 focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-accent/30 rounded-2xl pl-11 pr-11 py-3 text-sm text-gray-900 placeholder-gray-500 outline-none transition-colors shadow-2xs"
-                    />
                     <button
                       type="button"
-                      tabIndex={-1}
-                      onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="absolute right-3.5 text-gray-500 hover:text-brand-600 transition-colors p-1"
-                      aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                      onClick={() => handleModeChange('register')}
+                      className={`flex-1 min-h-[44px] py-2 text-sm font-semibold text-center border-b-2 transition-colors ${
+                        mode === 'register'
+                          ? 'border-brand-600 text-brand-600'
+                          : 'border-transparent text-gray-500 hover:text-gray-800'
+                      }`}
                     >
-                      {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                      Create Account
                     </button>
                   </div>
-                </div>
+                )}
 
-                {/* Primary Action Button (Forest Green Pill) */}
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full mt-2 py-3.5 px-6 rounded-full bg-brand-600 hover:bg-brand-700 active:bg-brand-900 text-white font-semibold text-sm sm:text-base shadow-sm transition-colors duration-200 active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2"
-                >
-                  {submitting ? (
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full motion-safe:animate-spin" />
-                  ) : (
-                    <span>Create Student Account</span>
-                  )}
-                </button>
-
-                {/* DPDP Consent Text */}
-                <p className="text-xs text-gray-600 text-center leading-relaxed px-2">
-                  By registering, you acknowledge our{' '}
-                  <Link to="/privacy" className="text-brand-600 underline font-medium hover:text-brand-700">
-                    Institutional Data Protection Policy
-                  </Link>{' '}
-                  pursuant to the DPDP Act 2023.
-                </p>
-
-                {/* Bottom Link matching Pinterest style */}
-                <p className="text-center text-xs text-gray-600 pt-1">
-                  Already have an account?{' '}
-                  <button
-                    type="button"
-                    onClick={() => handleModeChange('signin')}
-                    className="text-brand-600 font-bold hover:underline"
-                  >
-                    Log in
-                  </button>
-                </p>
-              </form>
-            )}
-
-            {/* ─── VIEW 4: SIGN IN (STUDENT OR STAFF) ─── */}
-            {mode === 'signin' && (
-              <form onSubmit={handleSignIn} className="space-y-4">
-                <div className="space-y-1.5 text-left">
-                  <label className="block text-xs font-semibold text-gray-800 pl-1">
-                    {isStudent ? 'Student Email' : 'Faculty / Staff Email'}
-                  </label>
-                  <div className="relative flex items-center">
-                    <div className="absolute left-4 text-gray-500 pointer-events-none">
-                      <Mail size={18} />
+                {error && (
+                  <div className="mb-4 p-3 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-700 space-y-2">
+                    <div className="flex items-start gap-2">
+                      <AlertCircle size={15} className="text-red-600 shrink-0 mt-0.5" />
+                      <p className="font-semibold">{error}</p>
                     </div>
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={e => setEmail(e.target.value)}
-                      placeholder={isStudent ? 'student@gmail.com' : 'faculty@gmail.com'}
-                      required
-                      autoComplete="email"
-                      className="w-full bg-gray-50 border border-gray-200 focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-accent/30 rounded-2xl pl-11 pr-4 py-3 text-sm text-gray-900 placeholder-gray-500 outline-none transition-colors shadow-2xs"
-                    />
+                    {suggestedPortal && (
+                      <button
+                        type="button"
+                        onClick={() => handlePortalChange(suggestedPortal)}
+                        className="w-full min-h-[44px] py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
+                      >
+                        <span>
+                          {suggestedPortal === 'student'
+                            ? 'Switch to Student Portal'
+                            : 'Switch to Staff / Faculty Portal'}
+                        </span>
+                        <ArrowRight size={14} />
+                      </button>
+                    )}
                   </div>
-                </div>
+                )}
 
-                <div className="space-y-1.5 text-left">
-                  <div className="flex items-center justify-between pl-1">
-                    <label className="block text-xs font-semibold text-gray-800">
-                      Password
-                    </label>
+                {mode === 'verify' && (
+                  <div className="text-center py-2 space-y-4">
+                    <div className="w-12 h-12 bg-brand-50 text-brand-600 rounded-2xl flex items-center justify-center mx-auto">
+                      <Mail size={24} />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold text-gray-900">Check Your Email</h3>
+                      <p className="text-xs text-gray-600 mt-1">
+                        Verification link sent to <span className="font-semibold">{registeredEmail}</span>.
+                      </p>
+                    </div>
                     <button
                       type="button"
-                      onClick={() => handleModeChange('forgot')}
-                      className="text-xs font-medium text-brand-600 hover:underline"
+                      onClick={handleResendVerification}
+                      disabled={resending}
+                      className="w-full min-h-[44px] py-2.5 px-5 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold text-xs transition-colors disabled:opacity-60"
                     >
-                      Forgot Password?
+                      {resending ? 'Sending...' : 'Resend Verification Email'}
                     </button>
-                  </div>
-                  <div className="relative flex items-center">
-                    <div className="absolute left-4 text-gray-500 pointer-events-none">
-                      <Lock size={18} />
-                    </div>
-                    <input
-                      type={showPassword ? 'text' : 'password'}
-                      value={password}
-                      onChange={e => setPassword(e.target.value)}
-                      placeholder="••••••••"
-                      required
-                      autoComplete="current-password"
-                      className="w-full bg-gray-50 border border-gray-200 focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-accent/30 rounded-2xl pl-11 pr-11 py-3 text-sm text-gray-900 placeholder-gray-500 outline-none transition-colors shadow-2xs"
-                    />
                     <button
                       type="button"
-                      tabIndex={-1}
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3.5 text-gray-500 hover:text-brand-600 transition-colors p-1"
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      onClick={() => handleModeChange('signin')}
+                      className="w-full min-h-[44px] py-2.5 px-5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-colors"
                     >
-                      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                      Back to Sign In
                     </button>
                   </div>
-                </div>
+                )}
 
-                {/* Primary Action Button (Forest Green Pill) */}
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full mt-2 py-3.5 px-6 rounded-full bg-brand-600 hover:bg-brand-700 active:bg-brand-900 text-white font-semibold text-sm sm:text-base shadow-sm transition-colors duration-200 active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2"
-                >
-                  {submitting ? (
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full motion-safe:animate-spin" />
-                  ) : (
-                    <span>
-                      {isStudent ? 'Sign In to Student Portal' : 'Sign In to Faculty Portal'}
-                    </span>
-                  )}
-                </button>
-
-                {/* Faculty Alternative Switcher */}
-                {!isStudent && (
-                  <>
-                    <div className="relative my-4 flex items-center justify-center">
-                      <div className="absolute inset-0 flex items-center">
-                        <div className="w-full border-t border-gray-200" />
+                {mode === 'forgot' && (
+                  <form onSubmit={handleForgotPassword} className="space-y-4">
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleModeChange('signin')}
+                        className="w-11 h-11 rounded-full hover:bg-gray-100 text-gray-600 flex items-center justify-center transition-colors"
+                        aria-label="Back to sign in"
+                      >
+                        <ArrowLeft size={18} />
+                      </button>
+                      <h3 className="text-base font-bold text-gray-900">Reset Password</h3>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-800 mb-1.5">Email Address</label>
+                      <input
+                        type="email"
+                        required
+                        autoComplete="email"
+                        placeholder={isStudent ? 'student@gmail.com' : 'faculty@gmail.com'}
+                        value={email}
+                        onChange={e => setEmail(e.target.value)}
+                        className="w-full min-h-[44px] bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white"
+                      />
+                    </div>
+                    {forgotSent && (
+                      <div className="p-3 bg-green-50 border border-green-200 rounded-xl flex items-start gap-2 text-xs text-green-800">
+                        <CheckCircle2 size={15} className="shrink-0 mt-0.5" />
+                        <p>If an account exists for that email, a reset link has been sent.</p>
                       </div>
-                      <span className="relative px-3 bg-white text-xs text-gray-500">
-                        or
-                      </span>
+                    )}
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="w-full min-h-[44px] py-2.5 px-5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-colors disabled:opacity-60 flex items-center justify-center"
+                    >
+                      {submitting ? (
+                        <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full motion-safe:animate-spin" />
+                      ) : (
+                        <span>Send Reset Link</span>
+                      )}
+                    </button>
+                  </form>
+                )}
+
+                {mode === 'register' && isStudent && (
+                  <form onSubmit={handleRegister} className="space-y-3">
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-800 mb-1">Full Name</label>
+                      <div className="relative flex items-center">
+                        <User size={16} className="absolute left-3.5 text-gray-400 pointer-events-none" />
+                        <input
+                          type="text"
+                          required
+                          autoComplete="name"
+                          placeholder="e.g. Aarav Sharma"
+                          value={name}
+                          onChange={e => setName(e.target.value)}
+                          className="w-full min-h-[44px] bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-800 mb-1">Email Address</label>
+                      <div className="relative flex items-center">
+                        <Mail size={16} className="absolute left-3.5 text-gray-400 pointer-events-none" />
+                        <input
+                          type="email"
+                          required
+                          autoComplete="email"
+                          placeholder="student@gmail.com"
+                          value={email}
+                          onChange={e => setEmail(e.target.value)}
+                          className="w-full min-h-[44px] bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-800 mb-1">
+                        Roll Number <span className="font-normal text-gray-500">(Optional)</span>
+                      </label>
+                      <div className="relative flex items-center">
+                        <Hash size={16} className="absolute left-3.5 text-gray-400 pointer-events-none" />
+                        <input
+                          type="text"
+                          placeholder="e.g. 24CS042"
+                          value={rollNo}
+                          onChange={e => setRollNo(e.target.value)}
+                          className="w-full min-h-[44px] bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-800 mb-1">Password</label>
+                      <div className="relative flex items-center">
+                        <Lock size={16} className="absolute left-3.5 text-gray-400 pointer-events-none" />
+                        <input
+                          type={showPassword ? 'text' : 'password'}
+                          required
+                          autoComplete="new-password"
+                          placeholder="Minimum 6 characters"
+                          value={password}
+                          onChange={e => setPassword(e.target.value)}
+                          className="w-full min-h-[44px] bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-11 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword(!showPassword)}
+                          className="absolute right-2 w-9 h-9 flex items-center justify-center text-gray-500 hover:text-gray-800"
+                          aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        >
+                          {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                        </button>
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-800 mb-1">Confirm Password</label>
+                      <div className="relative flex items-center">
+                        <Lock size={16} className="absolute left-3.5 text-gray-400 pointer-events-none" />
+                        <input
+                          type={showConfirmPassword ? 'text' : 'password'}
+                          required
+                          autoComplete="new-password"
+                          placeholder="Re-enter password"
+                          value={confirmPassword}
+                          onChange={e => setConfirmPassword(e.target.value)}
+                          className="w-full min-h-[44px] bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-11 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                          className="absolute right-2 w-9 h-9 flex items-center justify-center text-gray-500 hover:text-gray-800"
+                          aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                        >
+                          {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                        </button>
+                      </div>
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="w-full min-h-[44px] py-2.5 px-5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-colors disabled:opacity-60 flex items-center justify-center"
+                    >
+                      {submitting ? (
+                        <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full motion-safe:animate-spin" />
+                      ) : (
+                        <span>Create Student Account</span>
+                      )}
+                    </button>
+                  </form>
+                )}
+
+                {mode === 'signin' && (
+                  <form onSubmit={handleSignIn} className="space-y-3.5">
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-800 mb-1">Email Address</label>
+                      <div className="relative flex items-center">
+                        <Mail size={16} className="absolute left-3.5 text-gray-400 pointer-events-none" />
+                        <input
+                          type="email"
+                          required
+                          autoComplete="email"
+                          placeholder={isStudent ? 'student@gmail.com' : 'faculty@gmail.com'}
+                          value={email}
+                          onChange={e => setEmail(e.target.value)}
+                          className="w-full min-h-[44px] bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="flex items-center justify-between mb-1">
+                        <label className="block text-xs font-semibold text-gray-800">Password</label>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setForgotSent(false)
+                            handleModeChange('forgot')
+                          }}
+                          className="text-xs font-medium text-brand-600 hover:underline"
+                        >
+                          Forgot password?
+                        </button>
+                      </div>
+                      <div className="relative flex items-center">
+                        <Lock size={16} className="absolute left-3.5 text-gray-400 pointer-events-none" />
+                        <input
+                          type={showPassword ? 'text' : 'password'}
+                          required
+                          autoComplete="current-password"
+                          placeholder="••••••••"
+                          value={password}
+                          onChange={e => setPassword(e.target.value)}
+                          className="w-full min-h-[44px] bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-11 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword(!showPassword)}
+                          className="absolute right-2 w-9 h-9 flex items-center justify-center text-gray-500 hover:text-gray-800"
+                          aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        >
+                          {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                        </button>
+                      </div>
                     </div>
 
                     <button
-                      type="button"
-                      onClick={() => handlePortalChange('student')}
-                      className="w-full py-3 px-6 rounded-full bg-brand-50 hover:bg-brand-100 active:bg-brand-200 text-brand-600 font-semibold text-xs sm:text-sm transition-colors duration-200 active:scale-[0.99] flex items-center justify-center gap-2"
+                      type="submit"
+                      disabled={submitting}
+                      className="w-full min-h-[44px] py-2.5 px-5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-colors disabled:opacity-60 flex items-center justify-center"
                     >
-                      <GraduationCap size={16} className="text-brand-600" />
-                      <span>Enrolled student? Switch to Student Portal</span>
+                      {submitting ? (
+                        <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full motion-safe:animate-spin" />
+                      ) : (
+                        <span>
+                          {isStudent ? 'Sign In to Student Portal' : 'Sign In to Faculty Portal'}
+                        </span>
+                      )}
                     </button>
-                  </>
+                  </form>
                 )}
-              </form>
-            )}
 
-            {/* Footer Guidance & Compliance */}
-            <div className="mt-6 pt-4 border-t border-gray-200 text-center text-xs text-gray-600 space-y-2">
-              <p>
-                {isStudent
-                  ? 'Faculty member or Administrator? Switch to Faculty & Staff above.'
-                  : 'Enrolled student? Switch to Student Portal above to sign in or register.'}
-              </p>
-              <div>
-                <Link
-                  to="/privacy"
-                  className="text-xs text-gray-600 hover:text-brand-600 underline transition-colors"
-                >
-                  Institutional Data Protection &amp; Student Privacy Rights (DPDP Act 2023)
-                </Link>
-              </div>
-            </div>
-          </>
-        )}
-      </div>
+                <p className="text-xs text-gray-500 text-center mt-4 leading-relaxed">
+                  By continuing, you agree to the{' '}
+                  <Link to="/privacy" className="text-brand-600 underline font-medium">
+                    Institutional Data Protection Policy
+                  </Link>
+                  .
+                </p>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </div>
+  )
+}
+
+function GoogleMark() {
+  return (
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" className="shrink-0">
+      <path
+        fill="#4285F4"
+        d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+      />
+    </svg>
   )
 }
