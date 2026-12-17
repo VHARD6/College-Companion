@@ -185,7 +185,7 @@ export default function LoginPage() {
       })
 
       if (res?.data?.session) {
-        toast.success('Registration successful! Welcome to College Companion.')
+        toast.success('Registration successful! Welcome to Proxy.')
       } else if (res?.data?.user) {
         setRegisteredEmail(cleanEmail)
         setMode('verify')
@@ -296,7 +296,7 @@ export default function LoginPage() {
         </div>
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
           <ShinyText
-            text="College Companion"
+            text="Proxy"
             color="#ffffff"
             shineColor="#DAB56E"
             speed={3}

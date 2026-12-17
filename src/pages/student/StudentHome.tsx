@@ -81,7 +81,7 @@ export default function StudentHome() {
 
   return (
     <div>
-      <TopBar title="College Companion" showLogout />
+      <TopBar title="Proxy" showLogout />
 
       <div className="p-4 space-y-4">
         {/* Greeting banner */}

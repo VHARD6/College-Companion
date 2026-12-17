@@ -1,6 +1,6 @@
 {
-  "name": "College Companion",
-  "short_name": "CollegeApp",
+  "name": "Proxy",
+  "short_name": "Proxy",
   "description": "Fast, trustworthy subject-wise attendance and academic companion",
   "start_url": "/",
   "display": "standalone",
